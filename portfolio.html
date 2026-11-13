@@ -45,10 +45,10 @@
       --btn-primary-text: #0b0f19;
       --btn-primary-hover: #7dd3fc;
       --avatar-bg: linear-gradient(135deg, #1e293b, #0f172a);
-      --avatar-border: #38bdf8;
-      --avatar-text: #38bdf8;
-      --avatar-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
-      --card-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+      --avatar-border: rgba(255, 255, 255, 0.12);
+      --avatar-text: #e2e8f0;
+      --avatar-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
       --cta-bg: linear-gradient(135deg, #111726, #182035);
       --tech-chip-bg: rgba(2, 132, 199, 0.15);
       --tech-chip-text: #bae6fd;
@@ -82,11 +82,11 @@
       --text-muted: #64748b;
       --btn-primary-text: #ffffff;
       --btn-primary-hover: #0369a1;
-      --avatar-bg: linear-gradient(135deg, #e0f2fe, #bae6fd);
-      --avatar-border: #0284c7;
+      --avatar-bg: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      --avatar-border: #e2e8f0;
       --avatar-text: #0284c7;
-      --avatar-shadow: 0 6px 24px rgba(2, 132, 199, 0.16);
-      --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+      --avatar-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
       --cta-bg: linear-gradient(135deg, #f8fafc, #edf2f7);
       --tech-chip-bg: #e0f2fe;
       --tech-chip-text: #0369a1;
@@ -257,73 +257,70 @@
       padding: 40px 24px 80px;
     }
 
-    /* ================= HERO SECTION (Fawzi UI Layout) ================= */
+    /* ================= HERO SECTION (Quieter Impeccable Style) ================= */
     .hero-section {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+      gap: 56px;
       align-items: center;
-      padding: 40px 0 64px;
+      padding: 56px 0 68px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .hero-content {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--status-pill-bg);
-      border: 1px solid var(--status-pill-border);
-      color: var(--status-pill-text);
-      font-size: 12.5px;
-      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-body);
+      font-size: 12px;
+      font-weight: 500;
       padding: 4px 12px;
       border-radius: 20px;
       width: fit-content;
+      letter-spacing: 0.2px;
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--accent-emerald);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+      box-shadow: none;
     }
 
     .hero-greeting {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--accent-sky);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      display: none;
     }
 
     .hero-headline {
       font-family: var(--font-display);
-      font-size: clamp(38px, 5.5vw, 54px);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -1px;
+      font-size: clamp(34px, 4.8vw, 48px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
       color: var(--text-white);
     }
 
     .hero-headline .highlight-text {
-      color: var(--accent-sky);
+      color: var(--text-white);
     }
 
     .hero-role-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent-sky);
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-top: -4px;
     }
 
     .hero-role-title span {
@@ -334,46 +331,46 @@
     .hero-paragraph {
       font-size: 14.5px;
       color: var(--text-body);
-      line-height: 1.7;
-      max-width: 580px;
+      line-height: 1.75;
+      max-width: 540px;
     }
 
     .hero-cta-group {
       display: flex;
-      gap: 14px;
-      margin-top: 6px;
+      gap: 12px;
+      margin-top: 10px;
       flex-wrap: wrap;
     }
 
     .btn-hero-primary {
       background: var(--accent-sky);
       color: var(--btn-primary-text);
-      padding: 12px 24px;
+      padding: 11px 22px;
       border-radius: 6px;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       transition: all 0.2s ease;
-      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
     .btn-hero-primary:hover {
       background: var(--btn-primary-hover);
       color: var(--btn-primary-text);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 22px rgba(56, 189, 248, 0.35);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .btn-hero-secondary {
-      background: var(--bg-card);
+      background: transparent;
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      padding: 12px 22px;
+      padding: 11px 20px;
       border-radius: 6px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 500;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -381,12 +378,13 @@
     }
 
     .btn-hero-secondary:hover {
-      border-color: var(--accent-sky);
-      color: var(--accent-sky);
-      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background: var(--bg-surface);
+      color: var(--text-white);
+      transform: translateY(-1px);
     }
 
-    /* Hero Right: Profile Card (Fawzi UI Signature Showcase) */
+    /* Hero Right: Profile Card (Quieter Showcase) */
     .hero-visual {
       display: flex;
       justify-content: center;
@@ -396,64 +394,65 @@
     .profile-showcase-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 32px 24px;
+      border-radius: 12px;
+      padding: 28px 22px;
       width: 100%;
-      max-width: 360px;
+      max-width: 330px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      box-shadow: var(--card-shadow);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.2);
       position: relative;
     }
 
     .avatar-fawzi {
-      width: 120px;
-      height: 120px;
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
       background: var(--avatar-bg);
-      border: 3px solid var(--avatar-border);
+      border: 1.5px solid var(--avatar-border);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-display);
-      font-size: 40px;
-      font-weight: 800;
+      font-size: 34px;
+      font-weight: 700;
       color: var(--avatar-text);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       box-shadow: var(--avatar-shadow);
+      overflow: hidden;
     }
 
     .profile-card-name {
       font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 600;
       color: var(--text-white);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .profile-card-role {
-      font-size: 12.5px;
-      color: var(--accent-sky);
-      font-weight: 600;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 400;
       margin-bottom: 16px;
     }
 
     .profile-badges-row {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       width: 100%;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .card-meta-pill {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -463,45 +462,46 @@
     }
 
     .card-meta-pill:hover {
-      border-color: var(--accent-sky);
-      background: rgba(56, 189, 248, 0.08);
+      border-color: var(--border-hover);
+      background: rgba(56, 189, 248, 0.05);
     }
 
     .card-meta-pill.iso-highlight {
-      border-color: var(--status-pill-border);
-      background: var(--status-pill-bg);
-      color: var(--status-pill-text);
+      border-color: rgba(16, 185, 129, 0.25);
+      background: rgba(16, 185, 129, 0.04);
+      color: var(--text-main);
     }
 
     .card-meta-pill.iso-highlight:hover {
       border-color: var(--accent-emerald);
-      filter: brightness(1.15);
+      background: rgba(16, 185, 129, 0.08);
     }
 
     .card-social-links {
       display: flex;
-      gap: 10px;
-      margin-top: 4px;
+      gap: 8px;
+      margin-top: 2px;
     }
 
     .social-btn {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       border-radius: 6px;
-      background: var(--bg-surface);
+      background: transparent;
       border: 1px solid var(--border-subtle);
-      color: var(--text-body);
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13px;
       transition: all 0.15s ease;
     }
 
     .social-btn:hover {
-      border-color: var(--accent-sky);
-      color: var(--accent-sky);
-      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      color: var(--text-white);
+      background: var(--bg-surface);
+      transform: none;
     }
 
     /* ================= METRICS STATS BAR ================= */
@@ -1207,8 +1207,6 @@
           <span>Arito Solutions · Enterprise Solution Consultant</span>
         </div>
 
-        <div class="hero-greeting">Hồ sơ năng lực cá nhân</div>
-
         <h1 class="hero-headline" id="heroHeadline">
           Võ Nguyên <span class="highlight-text">Hào</span>
         </h1>
@@ -1226,7 +1224,7 @@
             <i class="fa-solid fa-layer-group"></i> Khám phá danh mục dự án
           </a>
           <button type="button" class="btn-hero-secondary" onclick="openCertModal()">
-            <i class="fa-solid fa-shield-halved" style="color: var(--status-pill-text);"></i> Chứng nhận ISO 27001:2022
+            <i class="fa-solid fa-shield-halved" style="color: var(--accent-emerald);"></i> Chứng nhận ISO 27001:2022
           </button>
         </div>
       </div>
