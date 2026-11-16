@@ -123,6 +123,18 @@ section[id] { scroll-margin-top: var(--space-5); }
 }
 .readout dt { font-size: var(--fs-sm); font-weight: 500; color: var(--muted); line-height: 1.4; }
 
+/* Between phone and wide desktop the rail leaves too little width for a side readout:
+   stack the intro and lay the readout out as one row of four. */
+@media (max-width: 1279px) {
+  .intro { grid-template-columns: 1fr; gap: var(--space-6); }
+  .readout { align-self: auto; }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .readout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .readout div, .readout div:nth-child(2n) { border-right: 1px solid var(--rule); border-bottom: 0; }
+  .readout div:last-child { border-right: 0; }
+}
+
 @media (max-width: 959px) {
   .intro { grid-template-columns: 1fr; gap: var(--space-6); }
   .intro__summary, .intro__who { font-size: var(--fs-base); }
