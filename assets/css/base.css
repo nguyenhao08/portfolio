@@ -200,6 +200,10 @@ html { scrollbar-color: var(--rule-strong) var(--ground); scrollbar-width: thin;
   .cert-dialog__body { padding: var(--space-4); grid-template-columns: 1fr; }
 }
 
+/* Reduced motion: no travel (slides, flights, pops); colour and opacity feedback stays.
+   The JS motion helpers check the same query (ui.js reducedMotion). */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+  .rail { transition: none !important; }
 }

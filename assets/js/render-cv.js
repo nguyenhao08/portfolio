@@ -4,6 +4,12 @@ import { h, icon, setChildren, $, safeUrl, avatarImage, initialsOf } from './dom
 import { loadCvData, onDraftChange, assetUrl, phoneHref, linkedinUrl, linkedinHandle } from './data.js';
 import { openCertDialog, showPreviewBanner, loadErrorNotice, certTitle } from './ui.js';
 
+/** The public portfolio address, from the page's canonical link, so the printed CV points back to it. */
+function portfolioUrl() {
+  const canonical = document.querySelector('link[rel="canonical"]')?.href || '';
+  return canonical.replace(/cv\.html$/, '');
+}
+
 function render(data) {
   const p = data.profile;
   const contact = p.contact || {};
@@ -25,6 +31,7 @@ function render(data) {
     contact.phone && ['phone', h('a', { href: safeUrl(phoneHref(contact.phone)) }, contact.phone)],
     contact.linkedin && ['linkedin', h('a', { href: safeUrl(linkedinUrl(contact.linkedin)), target: '_blank', rel: 'noopener' }, `linkedin.com/in/${linkedinHandle(contact.linkedin)}`)],
     contact.location && ['map-pin', h('span', {}, contact.location)],
+    portfolioUrl() && ['external-link', h('a', { href: portfolioUrl() }, portfolioUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''))],
   ].filter(Boolean);
   setChildren($('#cvContact'), contactItems.map(([name, node]) => h('li', {}, icon(name), node)));
 

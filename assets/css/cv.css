@@ -5,6 +5,7 @@ body { padding: var(--space-4) var(--space-3) var(--space-7); }
 
 .cv-toolbar { max-width: 980px; margin: 0 auto var(--space-3); display: flex; justify-content: space-between; gap: var(--space-2); }
 .cv-toolbar .btn:not(.btn--primary) { background: var(--sheet); }
+.cv-toolbar__end { display: flex; gap: var(--space-2); }
 .cv-status { max-width: 980px; margin: 0 auto var(--space-3); }
 .cv-status:empty { display: none; }
 

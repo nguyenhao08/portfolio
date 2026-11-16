@@ -47,8 +47,8 @@
           <span class="rail__name" id="railName">Võ Nguyên Hào</span>
           <span class="rail__sub">Hồ sơ ứng viên</span>
         </a>
-        <a class="btn btn--sm rail__cv-sm" href="cv.html">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg> CV A4
+        <a class="btn btn--sm btn--primary rail__contact-sm" href="#contact">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg> Liên hệ
         </a>
       </div>
       <nav class="rail__nav" id="siteNav" aria-label="Các mục trên trang">
@@ -62,8 +62,8 @@
         </ul>
       </nav>
       <div class="rail__record" id="railRecord"></div>
-      <a class="btn rail__cv" href="cv.html">
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg> CV bản in A4
+      <a class="btn rail__cv" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg> Tải CV (PDF)
       </a>
     </header>
 
@@ -71,29 +71,31 @@
       <noscript><p class="notice">Trang cần JavaScript để hiển thị hồ sơ.</p></noscript>
       <div id="loadStatus" class="status-slot" role="status" aria-live="polite"></div>
 
-      <section class="intro" id="top" aria-labelledby="heroHeadline">
+      <section class="intro" id="top" aria-labelledby="heroName">
         <div class="intro__text">
-          <h1 class="display intro__headline" id="heroHeadline">Võ Nguyên Hào</h1>
-          <p class="intro__who" id="heroWho"></p>
+          <h1 class="display intro__name" id="heroName">Võ Nguyên Hào</h1>
+          <p class="intro__slogan" id="heroSlogan"></p>
+          <p class="intro__role" id="heroRole"></p>
+          <p class="intro__facts" id="heroFacts"></p>
           <p class="intro__summary" id="heroSummary"></p>
           <div class="intro__actions">
             <a class="btn btn--primary" id="ctaContact" href="#contact">Liên hệ trao đổi</a>
-            <a class="btn" href="cv.html">Tải CV bản in A4</a>
+            <a class="btn" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg> Tải CV (PDF)</a>
           </div>
+          <div class="intro__proof" id="heroProof"></div>
         </div>
         <dl class="readout" id="readout" aria-label="Số liệu chính"></dl>
       </section>
 
       <section class="works" id="projects" aria-labelledby="projectsTitle">
         <div class="works__head">
-          <h2 class="works__title" id="projectsTitle">Dự án tiêu biểu</h2>
-          <p class="label" id="projectsCount"></p>
+          <h2 class="display section__title" id="projectsTitle">Dự án tiêu biểu</h2>
+          <p class="works__count" id="projectsCount" aria-hidden="true"></p>
         </div>
-        <div class="strip" id="projectStrip" role="tablist" aria-label="Chọn dự án"></div>
-        <div class="band">
-          <div class="record" id="projectRecord" role="tabpanel" tabindex="0"></div>
-          <div class="band__side" id="proofSide"></div>
+        <div class="strip" id="projectStrip" role="tablist" aria-label="Chọn dự án">
+          <span class="strip__marker" aria-hidden="true"></span>
         </div>
+        <div class="record" id="projectRecord" role="tabpanel" tabindex="0"><div class="record__inner" id="projectRecordInner"></div></div>
       </section>
 
       <section class="section" id="capabilities" aria-labelledby="capabilitiesTitle">
@@ -115,19 +117,21 @@
         <h2 class="display section__title" id="contactTitle">Liên hệ</h2>
         <p class="section__lead">Sẵn sàng trao đổi về vị trí Pre-Sales, tư vấn giải pháp ERP và các dự án chuyển đổi số.</p>
         <dl class="contacts" id="contactList"></dl>
+        <p class="visually-hidden" id="copyStatus" role="status" aria-live="polite"></p>
         <div class="contact__actions">
           <a class="btn btn--primary" id="ctaEmail" href="#contact">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg> Gửi email
           </a>
+          <a class="btn" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg> Tải CV (PDF)</a>
           <a class="btn" href="cv.html">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg> Tải CV bản in A4
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg> Xem CV bản web
           </a>
         </div>
       </section>
 
       <footer class="foot">
         <p>© <span id="footerYear">2026</span> <span id="footerName">Võ Nguyên Hào</span></p>
-        <p><a href="cv.html">CV bản in A4</a></p>
+        <p><a href="cv.html">Xem CV bản web</a></p>
       </footer>
     </main>
   </div>

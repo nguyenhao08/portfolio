@@ -10,3 +10,4 @@ exclude:
   - README.md
   - .claude/
   - .impeccable/
+  - .github/

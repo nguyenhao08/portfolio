@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-16T02:49:23+00:00",
+  "generatedAt": "2026-11-16T03:25:25+00:00",
   "title": "Design System: Võ Nguyên Hào, Portfolio & CV",
   "extensions": {
     "colorMeta": {
@@ -219,27 +219,57 @@
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "All state transitions."
+        "purpose": "The one curve for all travel and state transitions."
       },
       {
-        "name": "duration-state",
-        "value": "160ms",
-        "purpose": "Button and tab background/color changes."
+        "name": "state",
+        "value": "160-220ms",
+        "purpose": "Button, tab, cell and proof background and color changes."
       },
       {
-        "name": "duration-cell",
-        "value": "180ms",
-        "purpose": "Project cell background/color changes."
+        "name": "marker-slide",
+        "value": "320ms translate",
+        "purpose": "Project strip selection marker sliding to the chosen cell."
       },
       {
-        "name": "record-in",
-        "value": "280ms clip-path inset(0 0 100% 0) to inset(0), opacity 0.2 to 1",
-        "purpose": "Project record swap reveal."
+        "name": "record-height",
+        "value": "300ms height",
+        "purpose": "Project record easing to its new height on swap."
+      },
+      {
+        "name": "record-rise",
+        "value": "260ms, 60ms delay, translateY(8px) and opacity 0 to none and 1",
+        "purpose": "Record content entering after a swap."
+      },
+      {
+        "name": "dialog-in",
+        "value": "180ms opacity, linear",
+        "purpose": "Certificate dialog opening."
+      },
+      {
+        "name": "dialog-flight",
+        "value": "460ms",
+        "purpose": "FLIP flight of the pressed thumbnail to the dialog's scan box."
+      },
+      {
+        "name": "dialog-out",
+        "value": "140ms opacity, ease-in, timeout fallback",
+        "purpose": "Certificate dialog closing."
+      },
+      {
+        "name": "copy-pop",
+        "value": "320ms scale(0.4) and opacity 0 to none",
+        "purpose": "Copy button glyph confirming success."
+      },
+      {
+        "name": "bar-slide",
+        "value": "240ms transform",
+        "purpose": "Phone top bar hiding on scroll-down, returning on scroll-up."
       },
       {
         "name": "reduced-motion",
-        "value": "transition and animation none",
-        "purpose": "Applied under prefers-reduced-motion: reduce."
+        "value": "travel skipped or instant; color and opacity kept",
+        "purpose": "prefers-reduced-motion: reduce, checked in CSS and by ui.js reducedMotion()."
       }
     ],
     "breakpoints": [
@@ -270,6 +300,10 @@
       {
         "name": "rail",
         "value": "960px"
+      },
+      {
+        "name": "intro-stack",
+        "value": "1280px"
       }
     ]
   },
@@ -324,7 +358,7 @@
       "name": "Project Strip Cell",
       "kind": "custom",
       "refersTo": "project-cell",
-      "description": "Tablist cell: wash on hover, solid cobalt when selected.",
+      "description": "Tablist cell: wash on hover; a single cobalt marker slides behind the selected cell.",
       "html": "<div class=\"ds-strip\" role=\"tablist\"><button class=\"ds-cell\" role=\"tab\" aria-selected=\"true\"><span class=\"ds-cell-name\">Client A</span><span class=\"ds-cell-fig\">SAP B1</span><span class=\"ds-cell-dom\">ERP</span></button><button class=\"ds-cell\" role=\"tab\" aria-selected=\"false\"><span class=\"ds-cell-name\">Client B</span><span class=\"ds-cell-fig\">Banking API</span><span class=\"ds-cell-dom\">Logistics</span></button></div>",
       "css": ".ds-strip{display:grid;grid-template-columns:repeat(2,152px);border:1px solid var(--rule,rgba(43,69,178,.28));background:var(--sheet,#efeeea);}.ds-cell{display:flex;flex-direction:column;gap:8px;min-height:132px;padding:12px 12px 16px;border:0;border-right:1px solid var(--rule,rgba(43,69,178,.28));background:transparent;color:var(--ink,#1b2040);text-align:left;cursor:pointer;transition:background-color .18s cubic-bezier(0.16, 1, 0.3, 1),color .18s cubic-bezier(0.16, 1, 0.3, 1);}.ds-cell:last-child{border-right:0;}.ds-cell:hover{background:var(--cobalt-wash,#d8dcef);}.ds-cell-name{font-family:var(--font-display,Archivo,sans-serif);font-stretch:76%;font-weight:700;font-size:18px;line-height:1.1;}.ds-cell-fig{font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:12px;font-weight:500;color:var(--cobalt,#2b45b2);}.ds-cell-dom{margin-top:auto;font-family:var(--font-text,'Be Vietnam Pro',sans-serif);font-size:12px;font-weight:600;color:var(--muted,#525870);}.ds-cell[aria-selected=true]{background:var(--cobalt,#2b45b2);color:#fff;}.ds-cell[aria-selected=true] .ds-cell-fig,.ds-cell[aria-selected=true] .ds-cell-dom{color:#fff;}.ds-cell:focus-visible{outline:2px solid var(--ink,#1b2040);outline-offset:-4px;}.ds-cell[aria-selected=true]:focus-visible{outline-color:#fff;}"
     },
@@ -334,6 +368,13 @@
       "description": "Ruled experience row: mono period beside role, company and dash-bulleted duties.",
       "html": "<div class=\"ds-log\"><div class=\"ds-log-row\"><p class=\"ds-log-period\">YYYY - nay</p><div><h3 class=\"ds-log-role\">BOD Sales Assistant</h3><p class=\"ds-log-co\">Công ty</p><ul class=\"ds-log-duties\"><li>Tư vấn giải pháp ERP cho khách hàng doanh nghiệp</li></ul></div></div></div>",
       "css": ".ds-log{border-top:1px solid var(--rule-strong,rgba(43,69,178,.6));font-family:var(--font-text,'Be Vietnam Pro',sans-serif);color:var(--ink-2,#33395a);}.ds-log-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--rule,rgba(43,69,178,.28));}.ds-log-period{margin:0;font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:13px;font-weight:500;color:var(--cobalt,#2b45b2);}.ds-log-role{margin:0;font-family:var(--font-display,Archivo,sans-serif);font-stretch:76%;font-weight:700;font-size:24px;line-height:1.1;color:var(--ink,#1b2040);}.ds-log-co{margin:4px 0 0;font-size:14px;font-weight:600;color:var(--cobalt,#2b45b2);}.ds-log-duties{margin:12px 0 0;padding:0;list-style:none;}.ds-log-duties li{position:relative;padding-left:24px;}.ds-log-duties li::before{content:'';position:absolute;left:2px;top:.72em;width:10px;height:1px;background:var(--cobalt,#2b45b2);}"
+    },
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "description": "Small outline copy action; fills cobalt and pops its glyph on success.",
+      "html": "<button class=\"ds-btn-copy\" type=\"button\"><span class=\"ds-copy-glyph\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span>Chép</span></button>",
+      "css": ".ds-btn-copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1.5px solid var(--cobalt,#2b45b2);border-radius:0;background:transparent;color:var(--cobalt,#2b45b2);font-family:var(--font-text,'Be Vietnam Pro',sans-serif);font-size:12px;font-weight:600;cursor:pointer;transition:background-color .16s cubic-bezier(0.16, 1, 0.3, 1),color .16s cubic-bezier(0.16, 1, 0.3, 1);}.ds-btn-copy:hover{background:var(--cobalt-wash,#d8dcef);}.ds-btn-copy:focus-visible{outline:2px solid var(--cobalt,#2b45b2);outline-offset:2px;}.ds-btn-copy:active{background:var(--cobalt,#2b45b2);color:#fff;}.ds-btn-copy:active .ds-copy-glyph{animation:ds-pop .32s cubic-bezier(0.16, 1, 0.3, 1);}@keyframes ds-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}"
     }
   ],
   "narrative": {
@@ -350,7 +391,7 @@
     "rules": [
       {
         "name": "The One Glaze Rule",
-        "body": "Cobalt is the only hue with a voice. No second accent, no status green, no gradient. Red exists only for errors.",
+        "body": "Cobalt is the only hue with a voice. No second accent, no status green, no gradient fill. Red exists only for errors.",
         "section": "colors"
       },
       {
@@ -384,6 +425,11 @@
         "section": "layout"
       },
       {
+        "name": "The Settle Rule",
+        "body": "Motion only confirms a change the reader caused or explains where something went: one expo-out curve, 140 to 460ms, no bounce, no looping, nothing on load. Under reduced motion all travel (slides, flights, rises, pops, the bar) is skipped or instant, while color and opacity feedback stays.",
+        "section": "elevation"
+      },
+      {
         "name": "The Flat Shelf Rule",
         "body": "Nothing on the page casts a shadow. Only an overlay that sits above the page (modal dialog, toast) may.",
         "section": "elevation"
@@ -400,6 +446,7 @@
       "**Do** set headings in Archivo at width 66% (headline voice) or 76% (titles, figures).",
       "**Do** keep labels sentence case in the text face at 12px 600.",
       "**Do** reserve JetBrains Mono for periods, certificate numbers, system tags and technical inputs.",
+      "**Do** animate only on the expo-out curve, only in response to the reader, and keep color and opacity feedback when reduced motion removes travel.",
       "**Do** keep every CV size in rem so the A4 print scales from `:root`.",
       "**Do** show only figures that exist in the data; when a project has no number, show its lead system instead.",
       "**Do** keep the two ISO 27001 facts apart in copy: the company certification project Hào managed, and his personal internal-auditor training certificate."
@@ -407,7 +454,7 @@
     "donts": [
       "**Don't** round any corner (0px everywhere).",
       "**Don't** put a shadow on a panel, card, cell or button; only the dialog and toasts float.",
-      "**Don't** add a dark theme, a theme toggle, a second accent hue, gradients or glows.",
+      "**Don't** add a dark theme, a theme toggle, a second accent hue, gradient fills or glows. The only gradient is the phone strip's functional edge-fade mask.",
       "**Don't** use mono for headings, labels or readout figures, or uppercase anything except the name mark.",
       "**Don't** set text below 12px.",
       "**Don't** use em dashes in UI copy.",

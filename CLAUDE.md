@@ -32,12 +32,16 @@ Data flow:
 - `validateCvData()` in `data.js` is the schema check used by the pages and the admin; extend it when adding required fields.
 - Edits made through the admin land as commits authored by the repo owner; expect `cv_data.json` on `main` to change outside your session, so pull before editing it.
 
-Portfolio specifics: the project strip (`#projectStrip`) is an ARIA tablist driving one record panel; each cell's figure comes from the first project tag starting with a digit (`projectFigure()`), otherwise a scope count. Never invent figures there.
+Portfolio specifics: the H1 is the name; `profile.headline` is the slogan line under it, and the facts line derives tenure from experience periods (`tenureSince()`). The project strip (`#projectStrip`) is an ARIA tablist driving one record panel, with a sliding cobalt marker; each cell's figure comes from the first project tag starting with a digit (`projectFigure()`), otherwise the first tag that is not the domain. Never invent figures there.
+
+Downloadable CV: `assets/cv/vo-nguyen-hao-cv.pdf` is cv.html printed by headless Chrome. `.github/workflows/cv-pdf.yml` rebuilds and commits it on every push that touches the CV's data, markup, CSS, JS, fonts or avatar (admin publishes included), so expect bot commits "chore: rebuild CV PDF" on `main`. Regenerate locally the same way if you change the CV and want the PDF in the same commit.
+
+Motion: authored transitions use WAAPI with `EASE_OUT` and are gated by `reducedMotion()` (both in `ui.js`); under reduced motion skip travel but keep colour/opacity feedback. The preview pane does not fire `scroll` events for script-driven scrolling, so test scroll-driven behaviour by dispatching the event.
 
 Shared code:
 
 - `assets/js/dom.js` — `h()` element builder (text only, never `innerHTML`), `icon()`, `safeUrl()`, `avatarImage()`. Render user data through these; don't add inline `on*` handlers.
-- `assets/js/ui.js` — certificate `<dialog>`, scroll-spy, preview banner, load-error notice.
+- `assets/js/ui.js` — certificate `<dialog>` (with the thumbnail-to-scan flight), scroll-spy, preview banner, load-error notice with retry, motion helpers.
 - CSS order: `fonts.css` (self-hosted, latin + latin-ext + vietnamese subsets in `assets/fonts/`) → `tokens.css` → `base.css` (reset, browser surfaces, buttons, tags, dialog) → page CSS. Color pairs were checked for WCAG AA; re-check contrast when changing tokens. Minimum text size is `--fs-xs` (12px).
 - `assets/icons.svg` — Lucide icon sprite, used as `<svg class="icon"><use href="assets/icons.svg#name"/></svg>`. Add a `<symbol>` for new icons.
 
@@ -51,7 +55,7 @@ Images live in `assets/img/` (`avatar.jpg`, `iso-27001.webp/.pdf`, project logos
 - `docs/antislop.md` is a third-party UI quality checklist (rules `R-01`…`R-38`) adopted via `GEMINI.md`; usable as review criteria, its install/mode workflow is for other agents.
 - Content claims about ISO 27001 keep two things separate: PM of Arito's company certification project, and Hào's personal KNA internal-auditor training certificate. Don't merge them in copy or button labels.
 - No em dashes in UI copy.
-- `_config.yml` excludes `docs/`, `PRODUCT.md`, `DESIGN.md`, agent files, `.claude/` and `.impeccable/` from the deployed site; add new non-public files there.
+- `_config.yml` excludes `docs/`, `PRODUCT.md`, `DESIGN.md`, agent files, `.claude/`, `.impeccable/` and `.github/` from the deployed site; add new non-public files there.
 
 ## Git
 

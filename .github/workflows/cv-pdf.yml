@@ -1,0 +1,53 @@
+# Rebuilds the downloadable CV (assets/cv/vo-nguyen-hao-cv.pdf) whenever its
+# content or styling changes, including edits published from admin.html, so the
+# "Tải CV (PDF)" links never serve a stale file. The PDF is cv.html printed by
+# headless Chrome, exactly what "In / Lưu PDF" produces in a browser.
+name: Rebuild CV PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - cv_data.json
+      - cv.html
+      - assets/css/**
+      - assets/js/**
+      - assets/fonts/**
+      - assets/img/avatar.jpg
+      - assets/icons.svg
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Serve the site
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8000/cv.html >/dev/null && break; sleep 0.5; done
+
+      - name: Print cv.html to PDF
+        run: |
+          google-chrome --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer \
+            --virtual-time-budget=10000 \
+            --print-to-pdf=assets/cv/vo-nguyen-hao-cv.pdf \
+            http://127.0.0.1:8000/cv.html
+          test -s assets/cv/vo-nguyen-hao-cv.pdf
+
+      - name: Commit the PDF if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add assets/cv/vo-nguyen-hao-cv.pdf
+          if git diff --cached --quiet; then echo "PDF unchanged"; exit 0; fi
+          git commit -m "chore: rebuild CV PDF"
+          git push
