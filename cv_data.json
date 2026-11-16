@@ -3,6 +3,7 @@
     "name": "Võ Nguyên Hào",
     "avatar": "assets/img/avatar.jpg",
     "initials": "VH",
+    "headline": "Hiểu nghiệp vụ. Dựng tích hợp.",
     "title": "BOD Sales Assistant",
     "subTitle": "IT Pre-Sales & Enterprise Solution Consultant",
     "company": "Arito Solutions",
@@ -53,24 +54,20 @@
     "skills": [
       {
         "title": "Tư vấn Pre-Sales & Khảo sát B2B",
-        "desc": "Khảo sát yêu cầu đặc thù của doanh nghiệp, xây dựng tài liệu RFP, Proposal kỹ thuật và bảo vệ tính khả thi giải pháp trước C-Level.",
-        "icon": "message-square"
+        "desc": "Khảo sát yêu cầu đặc thù của doanh nghiệp, xây dựng tài liệu RFP, Proposal kỹ thuật và bảo vệ tính khả thi giải pháp trước C-Level."
       },
       {
         "title": "Kiến trúc Tích hợp Hệ thống",
-        "desc": "Thiết kế tích hợp đa nền tảng: Open API, SAML 2.0 / SSO, Bank APIs (VietinBank, VCB, VietQR), Galaxy DMS, iPOS và hóa đơn điện tử.",
-        "icon": "network"
+        "desc": "Thiết kế tích hợp đa nền tảng: Open API, SAML 2.0 / SSO, Bank APIs (VietinBank, VCB, VietQR), Galaxy DMS, iPOS và hóa đơn điện tử."
       },
       {
         "title": "Quản trị An toàn Thông tin (ISO)",
         "desc": "Project Manager dự án xây dựng hệ thống ISMS tại Arito: đánh giá rủi ro, thiết lập chính sách và đưa công ty đạt chứng nhận ISO/IEC 27001:2022. Hoàn thành khóa Đánh giá viên nội bộ ISO 27001 (KNA).",
-        "icon": "shield-check",
         "highlight": true
       },
       {
         "title": "Tham mưu Ban Giám đốc (BOD)",
-        "desc": "Hỗ trợ Ban Giám đốc đánh giá cơ hội thị trường, kết nối nguồn lực liên phòng ban (Sales - R&D - Triển khai) phục vụ khách hàng trọng điểm.",
-        "icon": "briefcase"
+        "desc": "Hỗ trợ Ban Giám đốc đánh giá cơ hội thị trường, kết nối nguồn lực liên phòng ban (Sales - R&D - Triển khai) phục vụ khách hàng trọng điểm."
       }
     ]
   },

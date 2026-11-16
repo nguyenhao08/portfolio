@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="light">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,10 +11,9 @@
   <meta property="og:description" content="BOD Sales Assistant, IT Pre-Sales & Enterprise Solution Consultant tại Arito Solutions.">
   <meta property="og:url" content="https://nguyenhao08.github.io/portfolio/cv.html">
   <meta property="og:image" content="https://nguyenhao08.github.io/portfolio/assets/img/avatar.jpg">
+  <meta name="theme-color" content="#e4e3de">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/cv.css">
@@ -23,12 +22,10 @@
 <body>
   <div class="cv-toolbar">
     <a class="btn btn--sm" href="./">
-      <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-left"/></svg>
-      Portfolio
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-left"/></svg> Portfolio
     </a>
     <button type="button" class="btn btn--primary btn--sm" id="printBtn">
-      <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#printer"/></svg>
-      In / Lưu PDF (A4)
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#printer"/></svg> In / Lưu PDF (A4)
     </button>
   </div>
 
@@ -36,40 +33,47 @@
   <div id="loadStatus" class="cv-status" role="status" aria-live="polite"></div>
 
   <article class="cv" id="cv" aria-labelledby="cvName">
-    <aside class="cv-side">
-      <div class="cv-id">
+    <header class="cv-head">
+      <div class="cv-head__id">
         <div id="cvAvatar"></div>
-        <h1 class="cv-name" id="cvName">Võ Nguyên Hào</h1>
-        <p class="cv-title" id="cvTitle"></p>
-        <p class="cv-subtitle" id="cvSubtitle"></p>
+        <div>
+          <h1 class="display cv-name" id="cvName">Võ Nguyên Hào</h1>
+          <p class="cv-role" id="cvRole"></p>
+          <ul class="cv-contact" id="cvContact"></ul>
+        </div>
       </div>
-      <section class="cv-side__section" aria-labelledby="cvContactTitle">
-        <h2 class="cv-side__title" id="cvContactTitle">Liên hệ</h2>
-        <ul class="cv-contact" id="cvContact"></ul>
-      </section>
-      <section class="cv-side__section" aria-labelledby="cvEduTitle">
-        <h2 class="cv-side__title" id="cvEduTitle">Học vấn</h2>
-        <div id="cvEducation"></div>
-      </section>
-      <section class="cv-side__section" id="cvCertSection" aria-labelledby="cvCertTitle">
-        <h2 class="cv-side__title" id="cvCertTitle">Chứng chỉ</h2>
-        <div id="cvCerts"></div>
-      </section>
-    </aside>
+      <dl class="cv-readout" id="cvReadout" aria-label="Số liệu chính"></dl>
+    </header>
 
-    <div class="cv-main">
-      <section aria-labelledby="cvSummaryTitle">
-        <h2 class="cv-main__title" id="cvSummaryTitle">Tóm tắt</h2>
-        <p class="cv-summary" id="cvSummary"></p>
-      </section>
-      <section aria-labelledby="cvExpTitle">
-        <h2 class="cv-main__title" id="cvExpTitle">Kinh nghiệm làm việc</h2>
-        <ol class="cv-jobs" id="cvExperience"></ol>
-      </section>
-      <section aria-labelledby="cvProjTitle">
-        <h2 class="cv-main__title" id="cvProjTitle">Dự án tiêu biểu <span class="cv-count" id="cvProjCount"></span></h2>
-        <ol class="cv-projects" id="cvProjects"></ol>
-      </section>
+    <div class="cv-body">
+      <div class="cv-main">
+        <section aria-labelledby="cvSummaryTitle">
+          <h2 class="cv-title" id="cvSummaryTitle">Tóm tắt</h2>
+          <p class="cv-summary" id="cvSummary"></p>
+        </section>
+        <section aria-labelledby="cvExpTitle">
+          <h2 class="cv-title" id="cvExpTitle">Kinh nghiệm</h2>
+          <ol class="cv-log" id="cvExperience"></ol>
+        </section>
+        <section aria-labelledby="cvProjTitle">
+          <h2 class="cv-title" id="cvProjTitle">Dự án tiêu biểu <span class="cv-count" id="cvProjCount"></span></h2>
+          <ol class="cv-projects" id="cvProjects"></ol>
+        </section>
+      </div>
+      <aside class="cv-side">
+        <section aria-labelledby="cvSkillTitle" id="cvSkillSection">
+          <h2 class="cv-title" id="cvSkillTitle">Năng lực</h2>
+          <ul class="cv-skills" id="cvSkills"></ul>
+        </section>
+        <section aria-labelledby="cvEduTitle">
+          <h2 class="cv-title" id="cvEduTitle">Học vấn</h2>
+          <div id="cvEducation"></div>
+        </section>
+        <section aria-labelledby="cvCertTitle" id="cvCertSection">
+          <h2 class="cv-title" id="cvCertTitle">Chứng chỉ</h2>
+          <div id="cvCerts"></div>
+        </section>
+      </aside>
     </div>
   </article>
 </body>

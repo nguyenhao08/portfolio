@@ -4,12 +4,6 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SPRITE = 'assets/icons.svg';
 
-/** Icon names available in assets/icons.svg that make sense for capability cards. */
-export const SKILL_ICONS = [
-  'message-square', 'network', 'shield-check', 'briefcase', 'layers',
-  'users', 'chart', 'award', 'target', 'building', 'code', 'file-text',
-];
-
 function appendChildren(el, children) {
   for (const child of children.flat(Infinity)) {
     if (child == null || child === false || child === '') continue;

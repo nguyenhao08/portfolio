@@ -7,15 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Quản trị nội dung · CV & Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script>
-    try {
-      var t = localStorage.getItem('vnh_theme_preference');
-      if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.dataset.theme = 'light';
-    } catch (e) {}
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/admin.css">
@@ -26,7 +18,7 @@
 
   <header class="admin-header">
     <div class="admin-wrap admin-header__inner">
-      <h1 class="admin-title">Quản trị nội dung CV & Portfolio</h1>
+      <h1 class="admin-title">Quản trị nội dung</h1>
       <nav class="admin-links" aria-label="Xem trang">
         <a class="btn btn--sm" href="./?preview=1" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#eye"/></svg> Xem trước portfolio
@@ -34,7 +26,6 @@
         <a class="btn btn--sm" href="cv.html?preview=1" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#file-text"/></svg> Xem trước CV
         </a>
-        <button type="button" class="btn btn--sm btn--icon" id="themeToggle" aria-label="Đổi giao diện sáng/tối"></button>
       </nav>
     </div>
   </header>

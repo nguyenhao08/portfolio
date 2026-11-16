@@ -7,10 +7,9 @@
 //    that the file on GitHub has not changed since the edit started (no silent overwrite).
 // The GitHub token lives only in sessionStorage for this tab.
 
-import { h, icon, setChildren, $, $$, SKILL_ICONS } from './dom.js';
+import { h, icon, setChildren, $, $$ } from './dom.js';
 import { DATA_URL, DRAFT_KEY, DRAFT_ASSETS_KEY, fetchPublished, validateCvData, readDraft, readDraftAssets } from './data.js';
 import { GitHubRepo, utf8ToBase64 } from './github.js';
-import { initTheme } from './ui.js';
 
 const CONFIG_KEY = 'cvAdminConfig'; // { owner, repo, branch, path } in localStorage, never the token
 const TOKEN_KEY = 'cvAdminToken';   // sessionStorage only
@@ -257,13 +256,6 @@ function checkField(label, path) {
   return h('label', { class: 'check' }, input, label);
 }
 
-function selectField(label, path, options) {
-  const current = getPath(state.data, path);
-  const select = h('select', { class: 'input' },
-    options.map((o) => h('option', { value: o, selected: o === current }, o)));
-  select.addEventListener('change', () => { setPath(state.data, path, select.value); changed(); });
-  return h('label', { class: 'field' }, h('span', { class: 'field__label' }, label), select);
-}
 
 function imageField({ label, path, defaultPath, maxSize, keepPng = false, logo = false }) {
   const preview = h('img', { class: `image-field__preview${logo ? ' image-field__preview--logo' : ''}`, alt: '', width: 88, height: 88 });
@@ -379,6 +371,7 @@ function renderProfile() {
       h('div', { class: 'grid-2' },
         textField('Họ và tên', ['profile', 'name']),
         textField('Chữ viết tắt', ['profile', 'initials'], { hint: 'Hiện khi không có ảnh. Để trống sẽ tự lấy từ họ tên.' }),
+        textField('Câu tiêu đề', ['profile', 'headline'], { wide: true, hint: 'Dòng chữ lớn đầu trang portfolio. Mỗi câu kết thúc bằng dấu chấm sẽ nằm trên một dòng riêng.' }),
         textField('Chức danh chính', ['profile', 'title']),
         textField('Chức danh phụ', ['profile', 'subTitle']),
         textField('Công ty', ['profile', 'company']),
@@ -476,10 +469,9 @@ function renderHighlights() {
         path: ['profile', 'skills'],
         describe: (s, i) => s.title || `Năng lực ${i + 1}`,
         addLabel: 'Thêm năng lực',
-        newItem: () => ({ title: '', desc: '', icon: 'layers' }),
+        newItem: () => ({ title: '', desc: '' }),
         renderItem: (path, _item, refreshTitle) => h('div', { class: 'grid-2' },
           textField('Tiêu đề', [...path, 'title'], { onChange: refreshTitle }),
-          selectField('Biểu tượng', [...path, 'icon'], SKILL_ICONS),
           textField('Nội dung', [...path, 'desc'], { multiline: true, rows: 3, wide: true }),
           h('div', { class: 'field field--wide' }, checkField('Tô màu xanh (ISO)', [...path, 'highlight']))),
       })));
@@ -652,7 +644,6 @@ function exportJson() {
 // ---------------- Init ----------------
 
 async function init() {
-  initTheme($('#themeToggle'));
   initTabs();
   initJsonTab();
   migrateLegacyStorage();

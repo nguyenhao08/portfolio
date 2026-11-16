@@ -1,39 +1,8 @@
-// UI behaviour shared by the public pages: theme toggle, certificate dialog,
-// section scroll-spy, preview banner, and load-error message.
+// UI behaviour shared by the public pages: certificate dialog, section
+// scroll-spy, preview banner, and load-error message.
 
 import { h, icon, setChildren, safeUrl } from './dom.js';
 import { assetUrl } from './data.js';
-
-// Same key as the inline pre-paint script in each page's <head>.
-export const THEME_KEY = 'vnh_theme_preference';
-
-function currentTheme() {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-}
-
-function applyTheme(theme, button) {
-  if (theme === 'light') document.documentElement.dataset.theme = 'light';
-  else delete document.documentElement.dataset.theme;
-  if (!button) return;
-  const next = theme === 'light' ? 'tối' : 'sáng';
-  button.setAttribute('aria-label', `Chuyển sang giao diện ${next}`);
-  button.title = `Chuyển sang giao diện ${next}`;
-  setChildren(button, icon(theme === 'light' ? 'moon' : 'sun'));
-}
-
-export function initTheme(button) {
-  applyTheme(currentTheme(), button);
-  button?.addEventListener('click', () => {
-    const theme = currentTheme() === 'light' ? 'dark' : 'light';
-    try { localStorage.setItem(THEME_KEY, theme); } catch { /* private mode */ }
-    applyTheme(theme, button);
-  });
-  window.matchMedia?.('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-    let saved = null;
-    try { saved = localStorage.getItem(THEME_KEY); } catch { /* ignore */ }
-    if (!saved) applyTheme(e.matches ? 'light' : 'dark', button);
-  });
-}
 
 // ---------------- Certificate dialog ----------------
 
@@ -76,15 +45,16 @@ export function openCertDialog(cert, holder = '') {
     h('div', { class: 'cert-dialog__head' },
       h('div', {},
         h('h2', { class: 'cert-dialog__title', id: 'certDialogTitle' }, certTitle(cert)),
-        h('p', { class: 'cert-dialog__sub' }, [cert.organization, cert.code].filter(Boolean).join(' · '))),
+        cert.organization && h('p', { class: 'cert-dialog__sub label' }, cert.organization)),
       closeBtn),
     h('div', { class: 'cert-dialog__body' },
-      pdf && h('div', { class: 'cert-dialog__actions' },
-        h('a', { class: 'btn btn--sm', href: pdf, target: '_blank', rel: 'noopener' }, icon('external-link'), 'Mở PDF'),
-        h('a', { class: 'btn btn--sm', href: pdf, download: '' }, icon('download'), 'Tải PDF')),
-      img && h('img', { class: 'cert-dialog__img', src: img, alt: `${certTitle(cert)}, bản scan`, loading: 'lazy', decoding: 'async' }),
-      meta.length > 0 && h('dl', { class: 'cert-meta' },
-        meta.map(([k, v]) => h('div', {}, h('dt', {}, k), h('dd', {}, v)))))));
+      img && h('img', { class: 'cert-dialog__img', src: img, alt: `${certTitle(cert)}, bản scan`, loading: 'lazy', decoding: 'async', width: 1000, height: 1429 }),
+      h('div', { class: 'cert-dialog__side' },
+        meta.length > 0 && h('dl', { class: 'cert-meta' },
+          meta.map(([k, v]) => h('div', {}, h('dt', { class: 'label' }, k), h('dd', {}, v)))),
+        pdf && h('div', { class: 'cert-dialog__actions' },
+          h('a', { class: 'btn btn--sm', href: pdf, target: '_blank', rel: 'noopener' }, icon('external-link'), 'Mở PDF'),
+          h('a', { class: 'btn btn--sm', href: pdf, download: '' }, icon('download'), 'Tải PDF'))))));
 
   dlg.showModal();
   closeBtn.focus();
@@ -95,21 +65,19 @@ export function openCertDialog(cert, holder = '') {
 export function initScrollSpy(nav) {
   if (!nav || !('IntersectionObserver' in window)) return;
   const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
   const visible = new Set();
   const update = () => {
-    const firstVisible = links.find((a) => visible.has(a.getAttribute('href').slice(1)));
-    links.forEach((a) => a.toggleAttribute('aria-current', a === firstVisible));
-    if (firstVisible && nav.scrollWidth > nav.clientWidth) {
-      firstVisible.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
+    const current = links.find((a) => visible.has(a.getAttribute('href').slice(1)));
+    if (!current) return;
+    links.forEach((a) => a.toggleAttribute('aria-current', a === current));
+    if (nav.scrollWidth > nav.clientWidth) current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
     update();
-  }, { rootMargin: '-35% 0px -55% 0px' });
-  byId.forEach((_, id) => {
-    const section = document.getElementById(id);
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  links.forEach((a) => {
+    const section = document.getElementById(a.getAttribute('href').slice(1));
     if (section) observer.observe(section);
   });
 }

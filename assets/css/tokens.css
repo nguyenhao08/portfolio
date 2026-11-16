@@ -1,48 +1,47 @@
-/* Design tokens shared by every page. Palette follows docs/DESIGN.md.
-   Theme: dark by default, light via [data-theme="light"] on <html>.
-   All text/background pairs below were checked for WCAG AA (>= 4.5:1). */
+/* Design tokens: "Kiln Shelf" world. Porcelain ground, one cobalt glaze ink,
+   flat panels with hairline rules, no radius, no shadow. Light only: the
+   reader is a recruiter at a desk or on a phone in daylight.
+   Text/background pairs are checked for WCAG AA (>= 4.5:1). */
 
 :root {
-  /* Surfaces */
-  --bg: #0f172a;
-  --surface: #162033;
-  --surface-2: #1e293b;
-  --border: #334155;
-  --border-strong: #475569;
+  /* Ground and panels */
+  --ground: #e4e3de;      /* porcelain */
+  --sheet: #efeeea;       /* panel, slightly lighter than the ground */
+  --sheet-2: #f7f6f3;     /* inputs, raised record */
+  --paper: #ffffff;       /* print and document sheet */
 
-  /* Text */
-  --text-strong: #f8fafc;
-  --text: #cbd5e1;
-  --text-muted: #94a3b8;
+  /* Ink */
+  --ink: #1b2040;         /* blue-black text */
+  --ink-2: #33395a;       /* body copy */
+  --muted: #525870;       /* labels, secondary */
+  --cobalt: #2b45b2;      /* the glaze: display, figures, rules, actions */
+  --cobalt-deep: #20348a; /* pressed / hover on filled cobalt */
+  --cobalt-wash: #d8dcef; /* soft fill for hover rows */
+  --on-cobalt: #ffffff;
+  --danger: #9f2a1c;
 
-  /* Accent (steel blue) and verified (emerald, ISO only) */
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.12);
-  --accent-border: rgba(56, 189, 248, 0.35);
-  --btn-bg: #38bdf8;
-  --btn-bg-hover: #7dd3fc;
-  --btn-text: #0f172a;
-  --verified: #34d399;
-  --verified-soft: rgba(52, 211, 153, 0.12);
-  --verified-border: rgba(52, 211, 153, 0.35);
-  --danger: #fca5a5;
+  /* Rules */
+  --rule: rgba(43, 69, 178, 0.28);
+  --rule-strong: rgba(43, 69, 178, 0.6);
 
-  --header-bg: rgba(15, 23, 42, 0.92);
-  --backdrop: rgba(2, 6, 23, 0.78);
-  --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  --backdrop: rgba(27, 32, 64, 0.55);
 
   /* Type */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --fs-xs: 0.75rem;   /* 12px: smallest allowed (labels, chips) */
-  --fs-sm: 0.875rem;  /* 14px */
-  --fs-base: 1rem;    /* 16px */
-  --fs-md: 1.125rem;  /* 18px */
-  --fs-lg: 1.375rem;  /* 22px */
-  --fs-xl: 1.75rem;   /* 28px */
-  --fs-hero: clamp(2.25rem, 5vw, 3.25rem);
+  --font-display: 'Archivo', 'Arial Narrow', sans-serif;
+  --font-text: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --stretch-display: 66%;  /* hero and section headings */
+  --stretch-sub: 76%;      /* record titles, figures */
 
-  /* Space & shape */
+  --fs-xs: 0.75rem;    /* 12px: smallest allowed */
+  --fs-sm: 0.875rem;   /* 14px */
+  --fs-base: 1rem;     /* 16px */
+  --fs-md: 1.125rem;   /* 18px */
+  --fs-lg: 1.5rem;     /* 24px */
+  --fs-xl: clamp(2rem, 3.6vw, 3rem);
+  --fs-hero: clamp(3rem, 6.4vw, 5.75rem);
+
+  /* Space */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -50,45 +49,14 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
-  --space-8: 72px;
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
-  --container: 1120px;
+  --space-8: 80px;
   --gutter: 16px;
-
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-
-  --text-strong: #0f172a;
-  --text: #334155;
-  --text-muted: #526075;
-
-  --accent: #0369a1;
-  --accent-soft: #e0f2fe;
-  --accent-border: #bae6fd;
-  --btn-bg: #0369a1;
-  --btn-bg-hover: #075985;
-  --btn-text: #ffffff;
-  --verified: #047857;
-  --verified-soft: #ecfdf5;
-  --verified-border: #a7f3d0;
-  --danger: #b91c1c;
-
-  --header-bg: rgba(248, 250, 252, 0.92);
-  --backdrop: rgba(15, 23, 42, 0.6);
-  --shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.25);
+  --rail: 248px;
+  --measure: 68ch;
 
   color-scheme: light;
 }
 
 @media (min-width: 640px) {
-  :root { --gutter: 24px; }
+  :root { --gutter: 28px; }
 }

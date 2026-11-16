@@ -14,19 +14,10 @@
   <meta property="og:url" content="https://nguyenhao08.github.io/portfolio/">
   <meta property="og:image" content="https://nguyenhao08.github.io/portfolio/assets/img/avatar.jpg">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#e4e3de">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
-  <script>
-    try {
-      var t = localStorage.getItem('vnh_theme_preference');
-      if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.dataset.theme = 'light';
-    } catch (e) {}
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="preload" href="assets/fonts/archivo-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/portfolio.css">
@@ -49,117 +40,96 @@
 <body>
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="#top">
-        <span class="brand__mark" id="brandMark" aria-hidden="true">VH</span>
-        <span class="brand__name" id="brandName">Võ Nguyên Hào</span>
-      </a>
-      <nav class="site-nav" id="siteNav" aria-label="Các mục trên trang">
+  <div class="shell">
+    <header class="rail">
+      <div class="rail__top">
+        <a class="rail__mark" href="#top">
+          <span class="rail__name" id="railName">Võ Nguyên Hào</span>
+          <span class="rail__sub">Hồ sơ ứng viên</span>
+        </a>
+        <a class="btn btn--sm rail__cv-sm" href="cv.html">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg> CV A4
+        </a>
+      </div>
+      <nav class="rail__nav" id="siteNav" aria-label="Các mục trên trang">
         <ul>
+          <li><a href="#top">Tổng quan</a></li>
+          <li><a href="#projects">Dự án</a></li>
           <li><a href="#capabilities">Năng lực</a></li>
           <li><a href="#experience">Kinh nghiệm</a></li>
-          <li><a href="#projects">Dự án</a></li>
           <li><a href="#credentials">Chứng chỉ</a></li>
           <li><a href="#contact">Liên hệ</a></li>
         </ul>
       </nav>
-      <div class="site-header__actions">
-        <button type="button" class="btn btn--icon" id="themeToggle" aria-label="Đổi giao diện sáng/tối"></button>
-        <a class="btn btn--primary" href="cv.html">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg>
-          <span>CV <span class="hide-sm">bản in A4</span></span>
-        </a>
-      </div>
-    </div>
-  </header>
+      <div class="rail__record" id="railRecord"></div>
+      <a class="btn rail__cv" href="cv.html">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg> CV bản in A4
+      </a>
+    </header>
 
-  <main id="main" tabindex="-1">
-    <noscript><div class="container status-slot"><p class="notice">Trang cần JavaScript để hiển thị hồ sơ.</p></div></noscript>
-    <div id="loadStatus" class="container status-slot" role="status" aria-live="polite"></div>
+    <main id="main" tabindex="-1">
+      <noscript><p class="notice">Trang cần JavaScript để hiển thị hồ sơ.</p></noscript>
+      <div id="loadStatus" class="status-slot" role="status" aria-live="polite"></div>
 
-    <section class="hero container" id="top" aria-labelledby="heroName">
-      <div class="hero__text">
-        <div class="hero__identity">
-          <span class="hero__avatar" id="heroAvatar" aria-hidden="true"></span>
-          <div>
-            <h1 class="hero__name" id="heroName">Võ Nguyên Hào</h1>
-            <p class="hero__role" id="heroRole"></p>
+      <section class="intro" id="top" aria-labelledby="heroHeadline">
+        <div class="intro__text">
+          <h1 class="display intro__headline" id="heroHeadline">Võ Nguyên Hào</h1>
+          <p class="intro__who" id="heroWho"></p>
+          <p class="intro__summary" id="heroSummary"></p>
+          <div class="intro__actions">
+            <a class="btn btn--primary" id="ctaContact" href="#contact">Liên hệ trao đổi</a>
+            <a class="btn" href="cv.html">Tải CV bản in A4</a>
           </div>
         </div>
-        <p class="hero__summary" id="heroSummary"></p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="#projects">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#layers"/></svg>
-            Xem dự án
+        <dl class="readout" id="readout" aria-label="Số liệu chính"></dl>
+      </section>
+
+      <section class="works" id="projects" aria-labelledby="projectsTitle">
+        <div class="works__head">
+          <h2 class="works__title" id="projectsTitle">Dự án tiêu biểu</h2>
+          <p class="label" id="projectsCount"></p>
+        </div>
+        <div class="strip" id="projectStrip" role="tablist" aria-label="Chọn dự án"></div>
+        <div class="band">
+          <div class="record" id="projectRecord" role="tabpanel" tabindex="0"></div>
+          <div class="band__side" id="proofSide"></div>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities" aria-labelledby="capabilitiesTitle">
+        <h2 class="display section__title" id="capabilitiesTitle">Năng lực</h2>
+        <ul class="ledger" id="capabilityList"></ul>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experienceTitle">
+        <h2 class="display section__title" id="experienceTitle">Kinh nghiệm</h2>
+        <ol class="log" id="experienceList"></ol>
+      </section>
+
+      <section class="section" id="credentials" aria-labelledby="credentialsTitle">
+        <h2 class="display section__title" id="credentialsTitle">Chứng chỉ &amp; học vấn</h2>
+        <div class="creds" id="credentialList"></div>
+      </section>
+
+      <section class="section section--contact" id="contact" aria-labelledby="contactTitle">
+        <h2 class="display section__title" id="contactTitle">Liên hệ</h2>
+        <p class="section__lead">Sẵn sàng trao đổi về vị trí Pre-Sales, tư vấn giải pháp ERP và các dự án chuyển đổi số.</p>
+        <dl class="contacts" id="contactList"></dl>
+        <div class="contact__actions">
+          <a class="btn btn--primary" id="ctaEmail" href="#contact">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg> Gửi email
           </a>
-          <a class="btn" href="#contact">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg>
-            Liên hệ
+          <a class="btn" href="cv.html">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg> Tải CV bản in A4
           </a>
         </div>
-      </div>
-      <aside class="profile-card" id="profileCard" aria-label="Thông tin tóm tắt"></aside>
-    </section>
+      </section>
 
-    <section class="container metrics-wrap" aria-label="Số liệu nổi bật">
-      <ul class="metrics" id="metrics"></ul>
-    </section>
-
-    <section class="section container" id="capabilities" aria-labelledby="capabilitiesTitle">
-      <header class="section__head">
-        <h2 id="capabilitiesTitle">Năng lực chuyên môn</h2>
-        <p>Kết hợp nghiệp vụ kinh doanh với kiến trúc giải pháp kỹ thuật cho khách hàng doanh nghiệp.</p>
-      </header>
-      <ul class="cap-grid" id="capabilityList"></ul>
-    </section>
-
-    <section class="section container" id="experience" aria-labelledby="experienceTitle">
-      <header class="section__head">
-        <h2 id="experienceTitle">Kinh nghiệm làm việc</h2>
-      </header>
-      <ol class="timeline" id="experienceList"></ol>
-    </section>
-
-    <section class="section container" id="projects" aria-labelledby="projectsTitle">
-      <header class="section__head">
-        <h2 id="projectsTitle">Dự án tiêu biểu</h2>
-        <p id="projectsIntro"></p>
-      </header>
-      <ul class="project-grid" id="projectList"></ul>
-    </section>
-
-    <section class="section container" id="credentials" aria-labelledby="credentialsTitle">
-      <header class="section__head">
-        <h2 id="credentialsTitle">Chứng chỉ & học vấn</h2>
-      </header>
-      <div class="cred-grid" id="credentialList"></div>
-    </section>
-
-    <section class="section container" id="contact" aria-labelledby="contactTitle">
-      <header class="section__head">
-        <h2 id="contactTitle">Liên hệ</h2>
-        <p>Sẵn sàng trao đổi về vị trí Pre-Sales, tư vấn giải pháp ERP và các dự án chuyển đổi số.</p>
-      </header>
-      <ul class="contact-list" id="contactList"></ul>
-      <div class="contact-cta">
-        <a class="btn btn--primary" id="ctaEmail" href="#contact">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg>
-          Gửi email
-        </a>
-        <a class="btn" href="cv.html">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg>
-          Xem CV bản in A4
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p>© <span id="footerYear">2026</span> <span id="footerName">Võ Nguyên Hào</span></p>
-      <p><a href="cv.html">CV bản in</a></p>
-    </div>
-  </footer>
+      <footer class="foot">
+        <p>© <span id="footerYear">2026</span> <span id="footerName">Võ Nguyên Hào</span></p>
+        <p><a href="cv.html">CV bản in A4</a></p>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>

@@ -1,8 +1,12 @@
 # GitHub Pages (Jekyll) build settings.
-# Keep agent/docs files out of the public site; only the pages, assets and cv_data.json are deployed.
+# Keep agent/docs/design-tool files out of the public site; only the pages,
+# assets and cv_data.json are deployed.
 exclude:
   - docs/
   - CLAUDE.md
   - GEMINI.md
+  - PRODUCT.md
+  - DESIGN.md
   - README.md
   - .claude/
+  - .impeccable/

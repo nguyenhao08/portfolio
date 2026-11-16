@@ -9,52 +9,61 @@ function render(data) {
   const contact = p.contact || {};
   const edu = p.education || {};
   const certs = p.certifications || [];
+  const skills = p.skills || [];
+  const metrics = p.metrics || [];
   const experiences = data.experiences || [];
   const projects = data.projects || [];
+  const holder = [p.name, p.company].filter(Boolean).join(' · ');
 
   document.title = `CV · ${p.name}`;
-  setChildren($('#cvAvatar'), avatarImage(assetUrl(p.avatar), p.name, p.initials || initialsOf(p.name), 'cv-avatar'));
+  setChildren($('#cvAvatar'), avatarImage(assetUrl(p.avatar), p.name, p.initials || initialsOf(p.name), 'cv-photo'));
   $('#cvName').textContent = p.name;
-  $('#cvTitle').textContent = p.title || '';
-  $('#cvSubtitle').textContent = p.subTitle || '';
+  $('#cvRole').textContent = [p.title, p.subTitle, p.company].filter(Boolean).join(' · ');
 
-  const contactRows = [
-    contact.location && ['map-pin', h('span', {}, contact.location)],
-    contact.phone && ['phone', h('a', { href: safeUrl(phoneHref(contact.phone)) }, contact.phone)],
+  const contactItems = [
     contact.email && ['mail', h('a', { href: safeUrl(`mailto:${contact.email}`) }, contact.email)],
+    contact.phone && ['phone', h('a', { href: safeUrl(phoneHref(contact.phone)) }, contact.phone)],
     contact.linkedin && ['linkedin', h('a', { href: safeUrl(linkedinUrl(contact.linkedin)), target: '_blank', rel: 'noopener' }, `linkedin.com/in/${linkedinHandle(contact.linkedin)}`)],
+    contact.location && ['map-pin', h('span', {}, contact.location)],
   ].filter(Boolean);
-  setChildren($('#cvContact'), contactRows.map(([name, node]) => h('li', {}, icon(name), node)));
+  setChildren($('#cvContact'), contactItems.map(([name, node]) => h('li', {}, icon(name), node)));
 
-  setChildren($('#cvEducation'),
-    (edu.degree || edu.school) && h('div', { class: 'cv-edu' },
-      h('strong', {}, edu.degree || ''), edu.school && h('span', {}, edu.school), edu.details && h('span', {}, edu.details)),
-    edu.english && h('div', { class: 'cv-edu' }, h('strong', {}, edu.english)));
-
-  $('#cvCertSection').hidden = certs.length === 0;
-  setChildren($('#cvCerts'), certs.map((c) => h('div', { class: 'cv-cert' },
-    h('strong', {}, certTitle(c)),
-    c.organization && h('span', {}, c.organization),
-    (c.code || c.date) && h('span', { class: 'mono' }, [c.code, c.date].filter(Boolean).join(' · ')),
-    h('button', { type: 'button', class: 'cv-cert__btn', onClick: () => openCertDialog(c, [p.name, p.company].filter(Boolean).join(' · ')) },
-      icon('eye'), 'Xem chứng chỉ'))));
+  const readout = $('#cvReadout');
+  readout.hidden = metrics.length === 0;
+  setChildren(readout, metrics.map((m) => h('div', {}, h('dt', {}, m.label), h('dd', {}, m.number))));
 
   $('#cvSummary').textContent = p.summary || '';
 
   setChildren($('#cvExperience'), experiences.map((exp) => h('li', { class: `cv-job${exp.active ? ' is-current' : ''}` },
-    h('div', { class: 'cv-job__head' },
+    h('p', { class: 'cv-job__period' }, exp.period || ''),
+    h('div', {},
       h('h3', { class: 'cv-job__role' }, exp.role),
-      exp.period && h('span', { class: 'cv-job__period' }, exp.period)),
-    exp.company && h('p', { class: 'cv-job__company' }, exp.company),
-    (exp.duties || []).length > 0 && h('ul', { class: 'cv-job__duties' }, exp.duties.map((d) => h('li', {}, d))))));
+      exp.company && h('p', { class: 'cv-job__company' }, exp.company),
+      (exp.duties || []).length > 0 && h('ul', { class: 'cv-job__duties' }, exp.duties.map((d) => h('li', {}, d)))))));
 
   $('#cvProjCount').textContent = projects.length ? `${projects.length} dự án` : '';
-  setChildren($('#cvProjects'), projects.map((proj, i) => h('li', { class: `cv-project${proj.featured ? ' is-featured' : ''}` },
-    h('div', { class: 'cv-project__head' },
-      h('h3', { class: 'cv-project__title' }, h('span', { class: 'cv-project__num' }, String(i + 1).padStart(2, '0')), proj.client),
-      proj.domain && h('span', { class: 'cv-project__domain' }, proj.domain)),
-    proj.description && h('p', { class: 'cv-project__desc' }, proj.description),
-    (proj.tags || []).length > 0 && h('ul', { class: 'cv-project__tags' }, proj.tags.map((t) => h('li', {}, t))))));
+  setChildren($('#cvProjects'), projects.map((proj) => h('li', { class: 'cv-project' },
+    h('div', {},
+      h('h3', { class: 'cv-project__client' }, proj.client),
+      proj.domain && h('p', { class: 'cv-project__domain' }, proj.domain)),
+    h('div', {},
+      proj.description && h('p', { class: 'cv-project__desc' }, proj.description),
+      (proj.tags || []).length > 0 && h('ul', { class: 'cv-project__tags' }, proj.tags.map((t) => h('li', {}, t)))))));
+
+  $('#cvSkillSection').hidden = skills.length === 0;
+  setChildren($('#cvSkills'), skills.map((s) => h('li', {}, h('strong', {}, s.title), s.desc && h('span', {}, s.desc))));
+
+  setChildren($('#cvEducation'),
+    (edu.degree || edu.school) && h('div', { class: 'cv-entry' },
+      h('strong', {}, edu.degree || ''), edu.school && h('span', {}, edu.school), edu.details && h('span', {}, edu.details)),
+    edu.english && h('div', { class: 'cv-entry' }, h('strong', {}, edu.english)));
+
+  $('#cvCertSection').hidden = certs.length === 0;
+  setChildren($('#cvCerts'), certs.map((c) => h('div', { class: 'cv-entry' },
+    h('strong', {}, certTitle(c)),
+    c.organization && h('span', {}, c.organization),
+    (c.code || c.date) && h('span', { class: 'code' }, [c.code, c.date].filter(Boolean).join(' · ')),
+    h('button', { type: 'button', class: 'btn btn--sm cv-cert__btn', onClick: () => openCertDialog(c, holder) }, icon('eye'), 'Xem chứng chỉ'))));
 }
 
 async function main() {
