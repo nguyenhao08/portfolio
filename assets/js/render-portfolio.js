@@ -87,71 +87,144 @@ function renderReadout(metrics) {
   setChildren(dl, metrics.map((m) => h('div', {}, h('dt', {}, m.label), h('dd', {}, m.number))));
 }
 
-// ---------- Projects: strip of cells (tabs), a sliding cobalt marker, one record panel ----------
+// ---------- Projects: 2-column master-detail (scrollable sidebar + detail panel) ----------
 
-let currentProject = -1; // -1 until first render picks the first featured project
-let markerObserver;
+let currentProject = -1;
+let sidebarResizeObserver;
 
-/** A measured value from the project's own tags (one starting with a digit), else its lead system (first tag that is not the domain). Never invented. */
-function projectFigure(proj) {
-  const domain = (proj.domain || '').trim().toLowerCase();
-  const tags = (proj.tags || []).map((t) => t.trim()).filter((t) => t && t.toLowerCase() !== domain);
-  return tags.find((t) => /^\d/.test(t)) || tags[0] || '';
+function extractProjectMetrics(tags = [], subtitle = '') {
+  const domain = subtitle.trim().toLowerCase();
+  return tags
+    .map((t) => t.trim())
+    .filter((t) => t && t.toLowerCase() !== domain && /^(?:\d|>)/.test(t));
 }
 
-function renderProjects(projects) {
+function normalizeProjects(projects) {
+  return (projects || []).map((proj, idx) => {
+    const id = String(proj.id || idx + 1);
+    const name = proj.name || proj.client || '';
+    const subtitle = proj.subtitle || proj.domain || '';
+    const summary = proj.summary || proj.description || '';
+    const tags = Array.isArray(proj.tags) ? proj.tags : [];
+    const metrics = Array.isArray(proj.metrics) && proj.metrics.length
+      ? proj.metrics
+      : extractProjectMetrics(tags, subtitle);
+    return { id, name, logo: proj.logo || '', subtitle, summary, tags, metrics };
+  });
+}
+
+function projectMonogram(name = '') {
+  const paren = name.match(/\(([A-Z0-9]{2,4})\)/);
+  if (paren) return paren[1];
+  const words = name.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return 'PR';
+  if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
+
+function projectLogoNode(proj, className) {
+  const fallback = () => h('span', { class: `${className} is-monogram`, 'aria-hidden': 'true' }, projectMonogram(proj.name));
+  const url = safeUrl(assetUrl(proj.logo));
+  if (!url) return fallback();
+  const img = h('img', { src: url, alt: `Logo ${proj.name}`, loading: 'lazy', decoding: 'async' });
+  const box = h('span', { class: className }, img);
+  img.addEventListener('error', () => {
+    box.classList.add('is-monogram');
+    setChildren(box, projectMonogram(proj.name));
+  }, { once: true });
+  return box;
+}
+
+function projectIndexFromHash(list) {
+  const match = decodeURIComponent(location.hash || '').match(/^#projects\/(.+)$/);
+  if (!match) return -1;
+  const target = match[1].trim().toLowerCase();
+  return list.findIndex((p) => p.id.toLowerCase() === target);
+}
+
+const desktopProjectsQuery = window.matchMedia('(min-width: 1024px)');
+
+function updateSidebarFades(sidebar) {
+  const isDesktop = desktopProjectsQuery.matches;
+  sidebar.setAttribute('aria-orientation', isDesktop ? 'vertical' : 'horizontal');
+  if (isDesktop) {
+    sidebar.classList.remove('has-fade-right');
+    sidebar.classList.toggle('has-fade-top', sidebar.scrollTop > 4);
+    sidebar.classList.toggle('has-fade-bottom', sidebar.scrollTop + sidebar.clientHeight < sidebar.scrollHeight - 4);
+  } else {
+    sidebar.classList.remove('has-fade-top', 'has-fade-bottom');
+    sidebar.classList.toggle('has-fade-right', sidebar.scrollLeft + sidebar.clientWidth < sidebar.scrollWidth - 4);
+  }
+}
+
+function scrollTabIntoSidebar(sidebar, tab) {
+  if (!sidebar || !tab) return;
+  const behavior = reducedMotion() ? 'auto' : 'smooth';
+  if (desktopProjectsQuery.matches) {
+    const top = tab.offsetTop;
+    const bottom = top + tab.offsetHeight;
+    if (top < sidebar.scrollTop) {
+      sidebar.scrollTo({ top, behavior });
+    } else if (bottom > sidebar.scrollTop + sidebar.clientHeight) {
+      sidebar.scrollTo({ top: bottom - sidebar.clientHeight, behavior });
+    }
+  } else {
+    const left = tab.offsetLeft;
+    const right = left + tab.offsetWidth;
+    if (left < sidebar.scrollLeft) {
+      sidebar.scrollTo({ left, behavior });
+    } else if (right > sidebar.scrollLeft + sidebar.clientWidth) {
+      sidebar.scrollTo({ left: right - sidebar.clientWidth, behavior });
+    }
+  }
+}
+
+function renderProjects(rawProjects) {
   const section = $('#projects');
+  const projects = normalizeProjects(rawProjects);
   section.hidden = projects.length === 0;
   if (!projects.length) return;
-  if (currentProject < 0 || currentProject >= projects.length) currentProject = Math.max(0, projects.findIndex((p) => p.featured));
 
-  const strip = $('#projectStrip');
-  const marker = strip.querySelector('.strip__marker');
+  const hashIdx = projectIndexFromHash(projects);
+  if (hashIdx >= 0) currentProject = hashIdx;
+  else if (currentProject < 0 || currentProject >= projects.length) currentProject = 0;
+
+  const sidebar = $('#projectStrip');
   const count = $('#projectsCount');
-  const cells = projects.map((proj, i) => h('button', {
+  const tabs = projects.map((proj, i) => h('button', {
     type: 'button',
     role: 'tab',
-    class: 'cell',
+    class: 'proj-tab',
     id: `project-tab-${i}`,
     'aria-controls': 'projectRecord',
     'aria-selected': String(i === currentProject),
-    'aria-label': [proj.client, proj.domain].filter(Boolean).join(', '),
+    'aria-label': [proj.name, proj.subtitle].filter(Boolean).join(', '),
     tabindex: i === currentProject ? 0 : -1,
     onClick: () => select(i, false),
   },
-    h('span', { class: 'cell__name' }, proj.client),
-    projectFigure(proj) && h('span', { class: 'cell__figure' }, projectFigure(proj)),
-    proj.domain && h('span', { class: 'cell__domain' }, proj.domain)));
+    projectLogoNode(proj, 'proj-logo-box'),
+    h('span', { class: 'proj-tab__text' },
+      h('span', { class: 'proj-tab__name' }, proj.name),
+      proj.subtitle && h('span', { class: 'proj-tab__sub' }, proj.subtitle))));
 
-  function placeMarker(animate) {
-    const cell = cells[currentProject];
-    if (!cell) return;
-    marker.style.width = `${cell.offsetWidth}px`;
-    marker.style.height = `${cell.offsetHeight}px`;
-    const to = `translate(${cell.offsetLeft}px, ${cell.offsetTop}px)`;
-    if (animate && !reducedMotion() && marker.dataset.at) {
-      marker.animate([{ transform: marker.dataset.at }, { transform: to }], { duration: 320, easing: EASE_OUT });
-    }
-    marker.style.transform = to;
-    marker.dataset.at = to;
-    strip.classList.add('has-marker');
-  }
-
-  function select(i, focus) {
-    if (i === currentProject) { if (focus) cells[i].focus(); return; }
+  function select(i, focus, updateHash = true) {
+    if (i < 0 || i >= projects.length) return;
+    if (i === currentProject) { if (focus) tabs[i].focus(); return; }
     currentProject = i;
-    cells.forEach((c, j) => {
-      c.setAttribute('aria-selected', String(j === i));
-      c.tabIndex = j === i ? 0 : -1;
+    tabs.forEach((tab, j) => {
+      tab.setAttribute('aria-selected', String(j === i));
+      tab.tabIndex = j === i ? 0 : -1;
     });
-    if (focus) cells[i].focus();
-    cells[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
-    placeMarker(true);
+    if (focus) tabs[i].focus();
+    scrollTabIntoSidebar(sidebar, tabs[i]);
     count.textContent = `${i + 1} / ${projects.length}`;
+    if (updateHash && location.hash !== `#projects/${projects[i].id}`) {
+      history.replaceState(null, '', `#projects/${projects[i].id}`);
+    }
     swapRecord(projects[i], i);
   }
 
-  strip.onkeydown = (e) => {
+  sidebar.onkeydown = (e) => {
     const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
     if (e.key in keys) select((currentProject + keys[e.key] + projects.length) % projects.length, true);
     else if (e.key === 'Home') select(0, true);
@@ -160,48 +233,53 @@ function renderProjects(projects) {
     e.preventDefault();
   };
 
-  setChildren(strip, marker, cells);
-  // Phone: the right-edge fade hints "more cells"; drop it once the strip is scrolled to the end.
-  strip.onscroll = () => strip.classList.toggle('at-end', strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4);
+  setChildren(sidebar, tabs);
+  sidebar.onscroll = () => updateSidebarFades(sidebar);
+  sidebarResizeObserver?.disconnect();
+  sidebarResizeObserver = new ResizeObserver(() => updateSidebarFades(sidebar));
+  sidebarResizeObserver.observe(sidebar);
+
+  window.onhashchange = () => {
+    const idx = projectIndexFromHash(projects);
+    if (idx >= 0) {
+      select(idx, false, false);
+      section.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+    }
+  };
+
   count.textContent = `${currentProject + 1} / ${projects.length}`;
   fillRecord(projects[currentProject], currentProject);
-  requestAnimationFrame(() => placeMarker(false));
-  markerObserver?.disconnect();
-  markerObserver = new ResizeObserver(() => placeMarker(false));
-  markerObserver.observe(strip);
+  requestAnimationFrame(() => {
+    updateSidebarFades(sidebar);
+    if (hashIdx >= 0) scrollTabIntoSidebar(sidebar, tabs[currentProject]);
+  });
 }
 
 function fillRecord(proj, i) {
   const panel = $('#projectRecord');
-  const logo = safeUrl(assetUrl(proj.logo));
   panel.setAttribute('aria-labelledby', `project-tab-${i}`);
   setChildren($('#projectRecordInner'),
-    h('div', { class: 'record__main' },
-      logo && h('img', { class: 'record__logo', src: logo, alt: '', loading: 'lazy' }),
-      h('h3', { class: 'record__client' }, proj.client),
-      proj.domain && h('p', { class: 'label record__domain' }, proj.domain),
-      proj.description && h('p', { class: 'record__desc' }, proj.description)),
-    (proj.tags || []).length > 0 && h('div', { class: 'record__side' },
+    h('div', { class: 'record__head' },
+      projectLogoNode(proj, 'record__logo-frame'),
+      h('div', { class: 'record__titles' },
+        h('h3', { class: 'record__client' }, proj.name),
+        proj.subtitle && h('p', { class: 'label record__domain' }, proj.subtitle))),
+    proj.metrics.length > 0 && h('div', { class: 'record__metrics' },
+      proj.metrics.map((m) => h('span', { class: 'record__metric' }, m))),
+    proj.summary && h('p', { class: 'record__desc' }, proj.summary),
+    proj.tags.length > 0 && h('div', { class: 'record__side' },
       h('p', { class: 'label' }, 'Hệ thống và phạm vi'),
       h('ul', { class: 'record__tags' }, proj.tags.map((t) => h('li', { class: 'tag' }, t)))));
 }
 
-/** Swap the record content; the panel eases to its new height so the page below does not jump. */
+/** Swap the detail content immediately with a short 150ms fade (disabled under reduced motion). */
 function swapRecord(proj, i) {
-  const panel = $('#projectRecord');
   const inner = $('#projectRecordInner');
-  panel.getAnimations().forEach((a) => a.cancel());
   inner.getAnimations().forEach((a) => a.cancel());
-  const from = panel.offsetHeight;
   fillRecord(proj, i);
-  if (reducedMotion()) {
-    inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'linear' });
-    return;
+  if (!reducedMotion()) {
+    inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: EASE_OUT });
   }
-  const to = panel.offsetHeight;
-  if (from !== to) panel.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 300, easing: EASE_OUT });
-  inner.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-    { duration: 260, delay: 60, easing: EASE_OUT, fill: 'backwards' });
 }
 
 // ---------- Other sections ----------
@@ -322,7 +400,10 @@ async function load() {
     setChildren($('#loadStatus'));
     render(result.data);
     // Content renders after load, so the browser could not jump to #section yet.
-    if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    if (location.hash.length > 1) {
+      const targetId = decodeURIComponent(location.hash.slice(1)).split('/')[0];
+      document.getElementById(targetId)?.scrollIntoView();
+    }
     if (result.source === 'draft') showPreviewBanner(result.savedAt);
     onDraftChange((data) => render(data));
   } catch (error) {

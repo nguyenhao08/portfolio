@@ -78,11 +78,13 @@
           <p class="intro__role" id="heroRole"></p>
           <p class="intro__facts" id="heroFacts"></p>
           <p class="intro__summary" id="heroSummary"></p>
-          <div class="intro__actions">
-            <a class="btn btn--primary" id="ctaContact" href="#contact">Liên hệ trao đổi</a>
-            <a class="btn" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg> Tải CV (PDF)</a>
+          <div class="intro__bar">
+            <div class="intro__actions">
+              <a class="btn btn--primary" id="ctaContact" href="#contact">Liên hệ trao đổi</a>
+              <a class="btn" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg> Tải CV (PDF)</a>
+            </div>
+            <div class="intro__proof" id="heroProof"></div>
           </div>
-          <div class="intro__proof" id="heroProof"></div>
         </div>
         <dl class="readout" id="readout" aria-label="Số liệu chính"></dl>
       </section>
@@ -90,12 +92,16 @@
       <section class="works" id="projects" aria-labelledby="projectsTitle">
         <div class="works__head">
           <h2 class="display section__title" id="projectsTitle">Dự án tiêu biểu</h2>
-          <p class="works__count" id="projectsCount" aria-hidden="true"></p>
+          <p class="works__count" id="projectsCount" aria-live="polite"></p>
         </div>
-        <div class="strip" id="projectStrip" role="tablist" aria-label="Chọn dự án">
-          <span class="strip__marker" aria-hidden="true"></span>
+        <div class="projects-layout">
+          <div class="projects-sidebar-wrap" id="projectSidebarWrap">
+            <div class="projects-sidebar" id="projectStrip" role="tablist" aria-orientation="vertical" aria-label="Danh sách dự án"></div>
+          </div>
+          <div class="record" id="projectRecord" role="tabpanel" tabindex="0">
+            <div class="record__inner" id="projectRecordInner"></div>
+          </div>
         </div>
-        <div class="record" id="projectRecord" role="tabpanel" tabindex="0"><div class="record__inner" id="projectRecordInner"></div></div>
       </section>
 
       <section class="section" id="capabilities" aria-labelledby="capabilitiesTitle">
