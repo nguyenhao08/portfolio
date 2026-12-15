@@ -1,0 +1,355 @@
+{
+  "_note": "NOTE: English copy below is drafted for Pre-Sales / Solution Consulting and awaits Võ Nguyên Hào's review. Any untranslated items fall back to Vietnamese with a TODO marker.",
+  "_cvTodo": "TODO: point cvPdf to assets/cv/vo-nguyen-hao-cv-en.pdf once the English CV PDF is available; currently points to assets/cv/vo-nguyen-hao-cv.pdf.",
+  "meta": {
+    "title": "Võ Nguyên Hào · Enterprise Pre-Sales & Solution Consulting",
+    "description": "Portfolio of Võ Nguyên Hào: Enterprise Pre-Sales & Solution Consulting, BOD Sales Assistant at Arito Solutions (ERP, e-Procurement, WMS, eKYC, ISO/IEC 27001:2022).",
+    "cvPdf": "assets/cv/vo-nguyen-hao-cv.pdf"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "mainLabel": "Primary navigation",
+    "overview": "Overview",
+    "projects": "Work",
+    "capabilities": "Capabilities",
+    "experience": "Experience",
+    "credentials": "Credentials",
+    "downloadCv": "Download CV",
+    "contact": "Contact",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Navigation menu",
+    "langLabel": "Select language"
+  },
+  "hero": {
+    "eyebrow": "ENTERPRISE PRE-SALES & SOLUTION CONSULTING",
+    "positioning": "Enterprise Pre-Sales & Solution Consulting specialist with experience across 200+ sales opportunities and 100+ proposals/RFPs/RFQs alongside Arito's Board of Directors team since 02/2025.",
+    "bullets": [
+      "Requirements discovery and enterprise business fit-gap analysis.",
+      "Workflows, BRDs, solution proposals, and effort breakdowns for quotation.",
+      "Pre-Sales to implementation handover across BA, Consultant, and Implementation teams for ERP, e-Procurement, WMS, and integrated systems."
+    ],
+    "ctaContact": "Get in touch",
+    "ctaCv": "Download CV (PDF)",
+    "certLabel": "Personal certificate",
+    "metricsLabel": "Key figures"
+  },
+  "whatIDo": {
+    "eyebrow": "WHAT I DO",
+    "title": "What I Do",
+    "cards": [
+      {
+        "icon": "search",
+        "label": "DISCOVER",
+        "items": [
+          "Requirements discovery",
+          "Fit-gap analysis",
+          "Client business discovery"
+        ]
+      },
+      {
+        "icon": "layers",
+        "label": "DESIGN",
+        "items": [
+          "Workflow & BRD",
+          "Solution proposal",
+          "Effort breakdown for quotation"
+        ]
+      },
+      {
+        "icon": "handshake",
+        "label": "DELIVER",
+        "items": [
+          "Pre-Sales to delivery handover",
+          "BA, Consultant & Implementation alignment",
+          "ERP, e-Procurement, WMS, eKYC"
+        ]
+      }
+    ]
+  },
+  "sections": {
+    "work": {
+      "eyebrow": "WORK",
+      "title": "Selected Projects",
+      "filterLabel": "Filter projects by domain",
+      "listLabel": "Project list",
+      "systemsLabel": "Systems and scope",
+      "viewDetail": "View details",
+      "closeDetail": "Close",
+      "emptyFilter": "No projects match the selected filter.",
+      "filters": [
+        { "key": "all", "label": "All" },
+        { "key": "ERP", "label": "ERP" },
+        { "key": "e-Procurement", "label": "e-Procurement" },
+        { "key": "WMS", "label": "WMS" },
+        { "key": "eKYC", "label": "eKYC" },
+        { "key": "Pre-Sales", "label": "Pre-Sales" }
+      ],
+      "caseLabels": {
+        "context": "Context",
+        "problem": "Challenge",
+        "solution": "Solution",
+        "role": "My Role",
+        "result": "Outcome"
+      }
+    },
+    "capabilities": {
+      "eyebrow": "CAPABILITIES",
+      "title": "Capabilities"
+    },
+    "experience": {
+      "eyebrow": "EXPERIENCE",
+      "title": "Experience"
+    },
+    "credentials": {
+      "eyebrow": "CREDENTIALS",
+      "title": "Credentials & Education",
+      "course": "Training course",
+      "code": "Certificate ID",
+      "date": "Date",
+      "openPdf": "Open PDF",
+      "zoomCert": "Enlarge",
+      "degreeDetails": "Program",
+      "english": "Language"
+    }
+  },
+  "footer": {
+    "talkTitle": "Let's Talk",
+    "talkDesc": "Open to discussing Pre-Sales roles, ERP solution consulting, and enterprise digital transformation initiatives.",
+    "sendEmail": "Send email",
+    "copyEmail": "Copy email",
+    "copiedToast": "Copied to clipboard",
+    "copyFailedToast": "Could not copy",
+    "downloadCv": "Download CV (PDF)",
+    "infoTitle": "Info",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "locationLabel": "Location",
+    "socialsLabel": "Social profiles",
+    "viewWebCv": "View Web CV",
+    "backToTop": "Back to top"
+  },
+  "projectExtras": {
+    "1": {
+      "categories": ["ERP"],
+      "caseStudy": {
+        "context": "Black Pearl Việt Nam F&B chain (Đô Đô, Mr. Good Tea): F&B Retail ERP.",
+        "solution": "Deployed Arito ERP for F&B chain operations, integrating iPOS, S-Invoice, Vietcombank, and TT99 reporting compliance."
+      }
+    },
+    "2": {
+      "categories": ["WMS"],
+      "caseStudy": {
+        "context": "Bằng Phương / Square Group: POSM Warehouse.",
+        "solution": "Specialized POSM Warehouse solution with electronic approval workflows for promotional materials."
+      }
+    },
+    "3": {
+      "categories": ["e-Procurement"],
+      "caseStudy": {
+        "context": "I Group & Nha Trang Seafoods group: e-Procurement.",
+        "solution": "Enterprise e-Procurement platform with Open API integrations and SAML 2.0 SSO.",
+        "result": "Processed 80,000 inbound invoices."
+      }
+    },
+    "4": {
+      "categories": ["ERP"],
+      "caseStudy": {
+        "context": "Thương Nghiệp Cà Mau (CMV): Large Distribution ERP across 125 users and 31 branches.",
+        "solution": "Arito ERP for 125 users / 31 branches with specialized accounting, Galaxy DMS integration, and Bank APIs (VietinBank, Vietcombank, VietQR)."
+      }
+    },
+    "5": {
+      "categories": ["eKYC", "WMS"],
+      "caseStudy": {
+        "context": "De Heus: Smart Factory & eKYC.",
+        "solution": "WH Intake solution combined with Arito eKYC digital identity verification, driver facial recognition, and internal digital signing."
+      }
+    },
+    "6": {
+      "categories": ["ERP"],
+      "caseStudy": {
+        "context": "Sunrise INS: Financial Compliance.",
+        "solution": "Data configuration and financial reporting upgrade compliant with Circular 99 (TT99)."
+      }
+    },
+    "7": {
+      "categories": ["Pre-Sales", "ERP"],
+      "caseStudy": {
+        "context": "Tentamus Indonesia: International Pre-Sales.",
+        "role": "Pre-Sales consulting for international ERP & LIMS solutions."
+      }
+    },
+    "8": {
+      "categories": ["e-Procurement"],
+      "caseStudy": {
+        "context": "Acecook Việt Nam: FMCG Supplier Portal.",
+        "solution": "Document issuance and supplier quality management system (ASUPP)."
+      }
+    },
+    "9": {
+      "categories": ["Pre-Sales"],
+      "caseStudy": {
+        "context": "ACV: Enterprise Solution Consulting.",
+        "role": "Participated in Pre-Sales from discovery, requirements gathering, and fit-gap analysis to solution proposal; presented early-stage solutions and completed business handover to Implementation upon contract signing.",
+        "result": "Total contract value over 2 billion VND; currently in implementation."
+      }
+    },
+    "10": {
+      "categories": ["e-Procurement", "Pre-Sales"],
+      "caseStudy": {
+        "context": "GreenYellow Vietnam: Procurement & CAPEX/OPEX Budget Management.",
+        "role": "BDE involved in Pre-Sales and solution consulting for CAPEX/OPEX procurement, approval matrix, and project budget management; clarified business requirements and coordinated solution preparation."
+      }
+    }
+  },
+  "content": {
+    "profile": {
+      "title": "Enterprise Pre-Sales & Solution Consulting",
+      "subTitle": "BOD Sales Assistant | Business Development | Enterprise Solutions",
+      "location": "Tan Binh, Ho Chi Minh City",
+      "sincePrefix": "since",
+      "education": {
+        "degree": "Bachelor of Software Engineering",
+        "school": "Quy Nhon University",
+        "details": "Full-time Software Engineering major",
+        "english": "English Certificate B1"
+      },
+      "certifications": [
+        {
+          "course": "ISMS Awareness & Internal Auditor"
+        }
+      ],
+      "metrics": [
+        { "label": "Enterprise Projects" },
+        { "label": "Inbound Invoices (NTS)" },
+        { "label": "Users / Branches (CMV)" },
+        { "label": "Internal Auditor KNA" },
+        { "label": "Sales Opportunities (individual + BOD team)" },
+        { "label": "Proposals / RFP / RFQ (individual + BOD team)" },
+        { "label": "Discovery / Fit-Gap Clients" },
+        { "label": "ACV: Total Contract Value" }
+      ],
+      "skills": [
+        {
+          "title": "Pre-Sales Consulting & B2B Discovery",
+          "desc": "Participated in 200+ sales opportunities and contributed to 100+ proposals/RFPs/RFQs with the BOD team since 02/2025; conducted discovery, fit-gap analysis, workflows, BRDs, solution proposals, and effort breakdowns for quotation."
+        },
+        {
+          "title": "System Integration Architecture",
+          "desc": "Consulted and coordinated enterprise integrations across Open API, SAML 2.0 / SSO, Bank APIs (VietinBank, VCB, VietQR), Galaxy DMS, iPOS, and e-invoicing; collaborated with BA, Consultant, and Implementation teams on requirements handover."
+        },
+        {
+          "title": "Information Security Governance (ISO)",
+          "desc": "Served as Project Manager leading ISMS implementation, risk assessment, and attainment of ISO/IEC 27001:2022 certification."
+        },
+        {
+          "title": "Board of Directors (BOD) Advisory",
+          "desc": "Supported the Board of Directors in evaluating Enterprise opportunities, advising on solution feasibility, and coordinating cross-functional teams (Sales - R&D - Delivery) for key accounts."
+        }
+      ]
+    },
+    "experiences": {
+      "exp-1": {
+        "role": "BOD Sales Assistant",
+        "period": "01/07/2026 - Present",
+        "duties": [
+          "Advised and coordinated with the Board of Directors on B2B business development, Enterprise account outreach, and technology solution consulting.",
+          "Aligned Sales, BA/Consulting, and Implementation teams to validate requirements, solution feasibility, and business handover readiness.",
+          "Represented and partnered with the company in solution presentations and executive briefings with senior client stakeholders.",
+          "Cumulative results since 02/2025 with the BOD team: participated in 200+ sales opportunities, contributed to 100+ proposals/RFPs/RFQs, conducted discovery/fit-gap for 50+ clients, supported ~100 opportunities converting to contracts or implementation, and joined 20+ solution workshops."
+        ]
+      },
+      "exp-2": {
+        "role": "BD Executive / Enterprise Solutions Consultant / IT Pre-sales",
+        "period": "02/2025 - 06/2026",
+        "duties": [
+          "Partnered with the Deputy CEO on IT services business development, business discovery, and preparing RFP/Proposal documentation.",
+          "Delivered Pre-Sales solution consulting for ERP, e-Procurement, WMS, and digital signing; authored workflows, BRDs, solution proposals, and effort breakdowns for quotation.",
+          "Assessed current operations, analyzed business requirements, wrote BRDs, and designed integration Data Flows between Core ERP and specialized platforms.",
+          "Consulted on Approval Workflows, inbound document digitization, 3-way matching (PO - Goods Receipt - Invoice), and FIFO barcode warehouse management.",
+          "Bridged clients, sales, and engineering teams; tracked timelines and dependencies, and executed UAT prior to go-live.",
+          "Contributed to company capability profiles, fundraising pitch decks, and information security documentation for ISO/IEC 27001:2022 certification.",
+          "Collaborated with BA, Consultant, and Implementation teams to clarify scope and complete business handovers while expanding Enterprise and banking technology partnerships."
+        ]
+      },
+      "exp-3": {
+        "role": "Project Manager: ISO 27001:2022 Certification Project",
+        "company": "Arito Solutions (ISMS Management System)",
+        "period": "Completed",
+        "duties": [
+          "Led the company-wide implementation of the ISO/IEC 27001:2022 Information Security Management System.",
+          "Directed security policy definition and risk assessment across software development, infrastructure, and service operations.",
+          "Coordinated directly with the independent certification body to achieve ISO 27001:2022 certification on schedule."
+        ]
+      },
+      "exp-4": {
+        "role": "Web Development & Project Coordinator",
+        "period": "10/2024 - 01/2025",
+        "duties": [
+          "Managed project timelines for the ANCHAYFOOD culinary platform and organized periodic feature demos for stakeholders.",
+          "Contributed technical solutions, UI refinements, and team coordination aligned with product direction."
+        ]
+      },
+      "exp-5": {
+        "role": "Web Developer (Front-end)",
+        "period": "10/2023 - 07/2024",
+        "duties": [
+          "Contributed to the XOFFER Web3 affiliate platform (app.xoffer.io) using Next.js, Angular, Laravel, Tailwind CSS, MySQL, and Docker.",
+          "Built data search modules, integrated Web3 wallet authentication (MetaMask), and optimized responsive UX."
+        ]
+      },
+      "exp-6": {
+        "role": "Front-end Developer Intern",
+        "period": "07/2023 - 09/2023"
+      }
+    },
+    "projects": {
+      "1": {
+        "domain": "F&B Retail ERP",
+        "description": "Deployed Arito ERP for F&B chain operations (Đô Đô, Mr. Good Tea), integrating iPOS, S-Invoice, Vietcombank, and TT99 reporting compliance."
+      },
+      "2": {
+        "domain": "POSM Warehouse",
+        "description": "Specialized POSM Warehouse solution with electronic approval workflows for promotional materials.",
+        "tags": ["POSM", "WMS", "E-Approval"]
+      },
+      "3": {
+        "domain": "e-Procurement",
+        "description": "Enterprise e-Procurement system for a seafood group, processing 80,000 inbound invoices with Open API and SAML 2.0 SSO.",
+        "tags": ["e-Procurement", "80K Invoices", "SSO SAML 2.0", "Open API"]
+      },
+      "4": {
+        "domain": "Large Distribution ERP",
+        "description": "Arito ERP for 125 users / 31 branches with specialized accounting, Galaxy DMS integration, and Bank APIs (VietinBank, Vietcombank, VietQR).",
+        "tags": ["Arito ERP", "125 Users / 31 Branches", "Galaxy DMS", "VietinBank API", "VietQR"]
+      },
+      "5": {
+        "domain": "Smart Factory & eKYC",
+        "description": "WH Intake solution combined with Arito eKYC digital identity verification, driver facial recognition, and internal digital signing.",
+        "tags": ["Arito eKYC", "WH Intake", "Face Recognition", "Internal e-Sign"]
+      },
+      "6": {
+        "domain": "Financial Compliance",
+        "description": "Data configuration and financial reporting upgrade compliant with Circular 99 (TT99).",
+        "tags": ["TT99", "Financial Reporting", "Data Config"]
+      },
+      "7": {
+        "domain": "International Pre-Sales",
+        "description": "International Pre-Sales consulting for ERP & LIMS solutions."
+      },
+      "8": {
+        "domain": "FMCG Supplier Portal",
+        "description": "Document issuance and supplier quality management system (ASUPP)."
+      },
+      "9": {
+        "domain": "Enterprise Solution Consulting",
+        "description": "Participated in Pre-Sales from discovery, requirements gathering, and fit-gap analysis to solution proposal for a >2B VND contract; presented early-stage solutions and completed business handover to Implementation upon signing. Currently in implementation."
+      },
+      "10": {
+        "domain": "Procurement & CAPEX/OPEX Budget Management",
+        "description": "BDE involved in Pre-Sales and consulting for CAPEX/OPEX procurement, approval matrix, and project budget management; clarified requirements and coordinated solution preparation."
+      }
+    }
+  }
+}

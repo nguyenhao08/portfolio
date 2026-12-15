@@ -1,0 +1,206 @@
+{
+  "_note": "Ngôn ngữ Tiếng Việt cho trang Portfolio. Dữ liệu hồ sơ gốc nằm tại cv_data.json.",
+  "_cvTodo": "TODO: cập nhật cvPdf sang assets/cv/vo-nguyen-hao-cv-vi.pdf khi tách riêng bản PDF theo ngôn ngữ.",
+  "meta": {
+    "title": "Võ Nguyên Hào · Enterprise Pre-Sales & Solution Consulting",
+    "description": "Hồ sơ năng lực Võ Nguyên Hào: Enterprise Pre-Sales & Solution Consulting, BOD Sales Assistant tại Arito Solutions; ERP, e-Procurement, WMS, eKYC và ISO/IEC 27001:2022.",
+    "cvPdf": "assets/cv/vo-nguyen-hao-cv.pdf"
+  },
+  "nav": {
+    "skip": "Bỏ qua điều hướng",
+    "mainLabel": "Điều hướng chính",
+    "overview": "Tổng quan",
+    "projects": "Dự án",
+    "capabilities": "Năng lực",
+    "experience": "Kinh nghiệm",
+    "credentials": "Chứng chỉ",
+    "downloadCv": "Tải CV",
+    "contact": "Liên hệ",
+    "openMenu": "Mở menu điều hướng",
+    "closeMenu": "Đóng menu",
+    "menuTitle": "Menu điều hướng",
+    "langLabel": "Chọn ngôn ngữ"
+  },
+  "hero": {
+    "eyebrow": "ENTERPRISE PRE-SALES & SOLUTION CONSULTING",
+    "positioning": "Chuyên viên Enterprise Pre-Sales & Solution Consulting, đã tham gia 200+ cơ hội kinh doanh và đóng góp cùng team Ban Giám đốc Arito vào 100+ proposal/RFP/RFQ từ 02/2025 đến nay.",
+    "bullets": [
+      "Khảo sát nhu cầu và phân tích fit-gap nghiệp vụ doanh nghiệp.",
+      "Xây dựng workflow, BRD, solution proposal và effort breakdown cho báo giá.",
+      "Bàn giao nghiệp vụ từ Pre-Sales sang triển khai; phối hợp BA, Consultant và Implementation cho ERP, e-Procurement, WMS và hệ thống tích hợp."
+    ],
+    "ctaContact": "Liên hệ trao đổi",
+    "ctaCv": "Tải CV (PDF)",
+    "certLabel": "Chứng chỉ cá nhân",
+    "metricsLabel": "Số liệu chính"
+  },
+  "whatIDo": {
+    "eyebrow": "WHAT I DO",
+    "title": "Khả năng",
+    "cards": [
+      {
+        "icon": "search",
+        "label": "KHẢO SÁT",
+        "items": [
+          "Khảo sát nhu cầu",
+          "Phân tích fit-gap",
+          "Discovery khách hàng"
+        ]
+      },
+      {
+        "icon": "layers",
+        "label": "THIẾT KẾ GIẢI PHÁP",
+        "items": [
+          "Workflow & BRD",
+          "Solution proposal",
+          "Effort breakdown báo giá"
+        ]
+      },
+      {
+        "icon": "handshake",
+        "label": "BÀN GIAO",
+        "items": [
+          "Bàn giao Pre-Sales sang triển khai",
+          "Phối hợp BA, Consultant, Implementation",
+          "ERP, e-Procurement, WMS, eKYC"
+        ]
+      }
+    ]
+  },
+  "sections": {
+    "work": {
+      "eyebrow": "WORK",
+      "title": "Dự án tiêu biểu",
+      "filterLabel": "Lọc dự án theo lĩnh vực",
+      "listLabel": "Danh sách dự án",
+      "systemsLabel": "Hệ thống và phạm vi",
+      "viewDetail": "Xem chi tiết",
+      "closeDetail": "Đóng",
+      "emptyFilter": "Không có dự án phù hợp bộ lọc này.",
+      "filters": [
+        { "key": "all", "label": "Tất cả" },
+        { "key": "ERP", "label": "ERP" },
+        { "key": "e-Procurement", "label": "e-Procurement" },
+        { "key": "WMS", "label": "WMS" },
+        { "key": "eKYC", "label": "eKYC" },
+        { "key": "Pre-Sales", "label": "Pre-Sales" }
+      ],
+      "caseLabels": {
+        "context": "Bối cảnh",
+        "problem": "Vấn đề",
+        "solution": "Giải pháp",
+        "role": "Vai trò của tôi",
+        "result": "Kết quả"
+      }
+    },
+    "capabilities": {
+      "eyebrow": "CAPABILITIES",
+      "title": "Năng lực"
+    },
+    "experience": {
+      "eyebrow": "EXPERIENCE",
+      "title": "Kinh nghiệm"
+    },
+    "credentials": {
+      "eyebrow": "CREDENTIALS",
+      "title": "Chứng chỉ & học vấn",
+      "course": "Khóa đào tạo",
+      "code": "Số chứng nhận",
+      "date": "Thời gian",
+      "openPdf": "Mở bản PDF",
+      "zoomCert": "Phóng to",
+      "degreeDetails": "Hệ đào tạo",
+      "english": "Ngoại ngữ"
+    }
+  },
+  "footer": {
+    "talkTitle": "Trao đổi cùng tôi",
+    "talkDesc": "Sẵn sàng trao đổi về vị trí Pre-Sales, tư vấn giải pháp ERP và các dự án chuyển đổi số.",
+    "sendEmail": "Gửi email",
+    "copyEmail": "Sao chép email",
+    "copiedToast": "Đã sao chép",
+    "copyFailedToast": "Không sao chép được",
+    "downloadCv": "Tải CV (PDF)",
+    "infoTitle": "Info",
+    "emailLabel": "Email",
+    "phoneLabel": "Điện thoại",
+    "locationLabel": "Khu vực",
+    "socialsLabel": "Liên kết mạng xã hội",
+    "viewWebCv": "Xem CV bản web",
+    "backToTop": "Lên đầu trang"
+  },
+  "projectExtras": {
+    "1": {
+      "categories": ["ERP"],
+      "caseStudy": {
+        "context": "Chuỗi F&B (Đô Đô, Mr. Good Tea): lĩnh vực F&B Retail ERP.",
+        "solution": "Triển khai Arito ERP cho chuỗi F&B, tích hợp iPOS, S-Invoice, Vietcombank và nâng cấp chuẩn TT99."
+      }
+    },
+    "2": {
+      "categories": ["WMS"],
+      "caseStudy": {
+        "context": "Bằng Phương / Square Group: lĩnh vực POSM Warehouse.",
+        "solution": "Giải pháp POSM Warehouse đặc thù, phê duyệt điện tử vật phẩm quảng cáo."
+      }
+    },
+    "3": {
+      "categories": ["e-Procurement"],
+      "caseStudy": {
+        "context": "Tập đoàn thủy sản I Group & Nha Trang Seafoods: lĩnh vực e-Procurement.",
+        "solution": "Hệ thống e-Procurement tập đoàn thủy sản, tích hợp API và SSO SAML 2.0.",
+        "result": "Xử lý 80.000 hóa đơn đầu vào."
+      }
+    },
+    "4": {
+      "categories": ["ERP"],
+      "caseStudy": {
+        "context": "Thương Nghiệp Cà Mau (CMV): hệ thống phân phối quy mô 125 users trên 31 chi nhánh.",
+        "solution": "Arito ERP 125 users/31 chi nhánh; xử lý kế toán đặc thù, tích hợp Galaxy DMS và Bank API (VietinBank, Vietcombank, VietQR)."
+      }
+    },
+    "5": {
+      "categories": ["eKYC", "WMS"],
+      "caseStudy": {
+        "context": "De Heus: lĩnh vực Smart Factory & eKYC.",
+        "solution": "Giải pháp WH Intake kết hợp định danh điện tử Arito eKYC, nhận diện khuôn mặt tài xế và ký số nội bộ."
+      }
+    },
+    "6": {
+      "categories": ["ERP"],
+      "caseStudy": {
+        "context": "Sunrise INS: lĩnh vực Financial Compliance.",
+        "solution": "Cấu hình dữ liệu và nâng cấp báo cáo chuẩn TT99."
+      }
+    },
+    "7": {
+      "categories": ["Pre-Sales", "ERP"],
+      "caseStudy": {
+        "context": "Tentamus Indonesia: dự án Pre-Sales quốc tế.",
+        "role": "Tư vấn Pre-Sales giải pháp ERP & LIMS quốc tế."
+      }
+    },
+    "8": {
+      "categories": ["e-Procurement"],
+      "caseStudy": {
+        "context": "Acecook Việt Nam: lĩnh vực FMCG Supplier Portal.",
+        "solution": "Hệ thống phát hành chứng từ & quản lý chất lượng ASUPP."
+      }
+    },
+    "9": {
+      "categories": ["Pre-Sales"],
+      "caseStudy": {
+        "context": "ACV: dự án tư vấn giải pháp doanh nghiệp (Enterprise Solution Consulting).",
+        "role": "Tham gia Pre-Sales từ discovery, khảo sát nhu cầu, fit-gap đến solution proposal; trình bày giải pháp ở giai đoạn đầu và hoàn tất bàn giao nghiệp vụ cho team Implementation khi ký hợp đồng.",
+        "result": "Tổng giá trị hợp đồng trên 2 tỷ VND; dự án đang triển khai."
+      }
+    },
+    "10": {
+      "categories": ["e-Procurement", "Pre-Sales"],
+      "caseStudy": {
+        "context": "GreenYellow Vietnam: lĩnh vực Procurement & CAPEX/OPEX Budget Management.",
+        "role": "BDE tham gia Pre-Sales và tư vấn giải pháp mua sắm CAPEX/OPEX, approval matrix và quản lý ngân sách dự án; làm rõ yêu cầu nghiệp vụ và phối hợp chuẩn bị giải pháp."
+      }
+    }
+  }
+}

@@ -256,6 +256,29 @@ function checkField(label, path) {
   return h('label', { class: 'check' }, input, label);
 }
 
+const SEASON_OPTIONS = [
+  { value: 'noel', label: 'Noel: Tuần lộc chạy & tuyết rơi' },
+  { value: 'tet', label: 'Tết Nguyên Đán: Hoa mai, hoa đào & đèn lồng' },
+  { value: 'autumn', label: 'Mùa thu: Hoa anh đào rơi' },
+  { value: 'summer', label: 'Mùa hè: Sóng biển & ánh nắng' },
+  { value: 'none', label: 'Tắt hiệu ứng (Footer xanh tối giản)' },
+];
+
+function selectField(label, path, options, opts = {}) {
+  const { defaultValue = '', hint, wide = false, onChange } = opts;
+  const current = getPath(state.data, path) || defaultValue;
+  const select = h('select', { class: 'input' },
+    options.map((opt) => h('option', { value: opt.value, selected: opt.value === current }, opt.label)));
+  select.value = current;
+  select.addEventListener('change', () => {
+    setPath(state.data, path, select.value);
+    onChange?.(select.value);
+    changed();
+  });
+  return h('label', { class: `field${wide ? ' field--wide' : ''}` },
+    h('span', { class: 'field__label' }, label), select, hint && h('span', { class: 'field__hint' }, hint));
+}
+
 
 function imageField({ label, path, defaultPath, maxSize, keepPng = false, logo = false }) {
   const preview = h('img', { class: `image-field__preview${logo ? ' image-field__preview--logo' : ''}`, alt: '', width: 88, height: 88 });
@@ -382,7 +405,16 @@ function renderProfile() {
         textField('Khu vực', ['profile', 'contact', 'location']),
         textField('Số điện thoại', ['profile', 'contact', 'phone'], { type: 'tel' }),
         textField('Email', ['profile', 'contact', 'email'], { type: 'email' }),
-        textField('LinkedIn', ['profile', 'contact', 'linkedin'], { placeholder: 'https://linkedin.com/in/…' }))));
+        textField('LinkedIn', ['profile', 'contact', 'linkedin'], { placeholder: 'https://linkedin.com/in/…' }))),
+    group('Hiệu ứng theo mùa (Footer)', 'Chọn không khí hiển thị ở cuối trang Portfolio. Tự lưu vào bản nháp và đăng cùng cv_data.json.',
+      h('div', { class: 'grid-2' },
+        selectField('Chủ đề mùa ở Footer', ['appearance', 'season'], SEASON_OPTIONS, {
+          defaultValue: 'noel',
+          wide: true,
+          hint: 'Thay đổi có thể kiểm tra ngay bằng nút Xem trước bên dưới và sẽ áp dụng công khai khi bấm “Đăng lên GitHub”.',
+        }),
+        h('div', { class: 'field--wide actions-row' },
+          h('a', { class: 'btn btn--sm', href: './?preview=1#contact', target: '_blank', rel: 'noopener' }, icon('eye'), 'Xem trước Footer ngay')))));
 }
 
 function renderExperience() {

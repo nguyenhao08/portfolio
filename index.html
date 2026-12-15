@@ -4,19 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Name/title below are duplicated from cv_data.json for crawlers and link previews; update both when they change. -->
-  <title>Võ Nguyên Hào · IT Pre-Sales & Enterprise Solution Consultant</title>
-  <meta name="description" content="Hồ sơ năng lực Võ Nguyên Hào: BOD Sales Assistant tại Arito Solutions, tư vấn Pre-Sales và tích hợp giải pháp ERP, e-Procurement, WMS, eKYC; PM dự án chứng nhận ISO/IEC 27001:2022.">
+  <title>Võ Nguyên Hào · Enterprise Pre-Sales &amp; Solution Consulting</title>
+  <meta name="description" content="Hồ sơ năng lực Võ Nguyên Hào: Enterprise Pre-Sales &amp; Solution Consulting, BOD Sales Assistant tại Arito Solutions; ERP, e-Procurement, WMS, eKYC và ISO/IEC 27001:2022.">
   <link rel="canonical" href="https://nguyenhao08.github.io/portfolio/">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="vi_VN">
-  <meta property="og:title" content="Võ Nguyên Hào · IT Pre-Sales & Enterprise Solution Consultant">
-  <meta property="og:description" content="BOD Sales Assistant tại Arito Solutions. Tư vấn Pre-Sales, tích hợp ERP, e-Procurement, WMS, eKYC và ISO/IEC 27001:2022.">
+  <meta property="og:title" content="Võ Nguyên Hào · Enterprise Pre-Sales &amp; Solution Consulting">
+  <meta property="og:description" content="Enterprise Pre-Sales &amp; Solution Consulting tại Arito Solutions. Tư vấn Pre-Sales, tích hợp ERP, e-Procurement, WMS, eKYC và ISO/IEC 27001:2022.">
   <meta property="og:url" content="https://nguyenhao08.github.io/portfolio/">
   <meta property="og:image" content="https://nguyenhao08.github.io/portfolio/assets/img/avatar.jpg">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#e4e3de">
+  <meta name="theme-color" content="#F7F7F7">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/archivo-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;800&amp;display=swap">
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
@@ -27,74 +31,155 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Võ Nguyên Hào",
-    "jobTitle": "BOD Sales Assistant · IT Pre-Sales & Enterprise Solution Consultant",
+    "jobTitle": "Enterprise Pre-Sales & Solution Consulting · BOD Sales Assistant",
     "worksFor": { "@type": "Organization", "name": "Arito Solutions" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Trường Đại học Quy Nhơn" },
     "url": "https://nguyenhao08.github.io/portfolio/",
     "image": "https://nguyenhao08.github.io/portfolio/assets/img/avatar.jpg",
-    "sameAs": ["https://linkedin.com/in/hao-nguyen-986a171a9/"]
+    "sameAs": ["https://www.linkedin.com/in/nguyenhao08"]
   }
   </script>
   <script type="module" src="assets/js/render-portfolio.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <a class="skip-link" id="skipLink" href="#main">Bỏ qua điều hướng</a>
 
-  <div class="shell">
-    <header class="rail">
-      <div class="rail__top">
-        <a class="rail__mark" href="#top">
-          <span class="rail__name" id="railName">Võ Nguyên Hào</span>
-          <span class="rail__sub">Hồ sơ ứng viên</span>
-        </a>
-        <a class="btn btn--sm btn--primary rail__contact-sm" href="#contact">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg> Liên hệ
-        </a>
-      </div>
-      <nav class="rail__nav" id="siteNav" aria-label="Các mục trên trang">
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner wrap">
+      <a class="site-header__brand" href="#top" id="railName">VÕ NGUYÊN HÀO</a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Điều hướng chính">
         <ul>
-          <li><a href="#top">Tổng quan</a></li>
-          <li><a href="#projects">Dự án</a></li>
-          <li><a href="#capabilities">Năng lực</a></li>
-          <li><a href="#experience">Kinh nghiệm</a></li>
-          <li><a href="#credentials">Chứng chỉ</a></li>
-          <li><a href="#contact">Liên hệ</a></li>
+          <li><a href="#top" data-nav="overview">Tổng quan</a></li>
+          <li><a href="#projects" data-nav="projects">Dự án</a></li>
+          <li><a href="#capabilities" data-nav="capabilities">Năng lực</a></li>
+          <li><a href="#experience" data-nav="experience">Kinh nghiệm</a></li>
+          <li><a href="#credentials" data-nav="credentials">Chứng chỉ</a></li>
         </ul>
       </nav>
-      <div class="rail__record" id="railRecord"></div>
-      <a class="btn rail__cv" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf>
-        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg> Tải CV (PDF)
-      </a>
-    </header>
 
-    <main id="main" tabindex="-1">
-      <noscript><p class="notice">Trang cần JavaScript để hiển thị hồ sơ.</p></noscript>
+      <div class="site-header__actions">
+        <div class="lang-switch" role="group" aria-label="Chọn ngôn ngữ" data-lang-group>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi" aria-pressed="true">VI</button>
+        </div>
+        <a class="btn btn--sm btn--outline header-cv" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg>
+          <span data-i18n="nav.downloadCv">Tải CV</span>
+        </a>
+        <a class="btn btn--sm btn--accent header-contact" href="#contact" data-i18n="nav.contact">Liên hệ</a>
+        <button type="button" class="btn btn--icon menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Mở menu điều hướng">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar" id="scrollProgress"></span></div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu điều hướng" hidden>
+    <div class="mobile-menu__head wrap">
+      <span class="site-header__brand" id="mobileBrand">VÕ NGUYÊN HÀO</span>
+      <button type="button" class="btn btn--icon mobile-menu__close" id="menuClose" aria-label="Đóng menu">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#x"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu__nav wrap" id="mobileNav" aria-label="Điều hướng di động">
+      <ul>
+        <li><a href="#top" data-nav="overview">Tổng quan</a></li>
+        <li><a href="#projects" data-nav="projects">Dự án</a></li>
+        <li><a href="#capabilities" data-nav="capabilities">Năng lực</a></li>
+        <li><a href="#experience" data-nav="experience">Kinh nghiệm</a></li>
+        <li><a href="#credentials" data-nav="credentials">Chứng chỉ</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot wrap">
+      <div class="lang-switch lang-switch--lg" role="group" aria-label="Chọn ngôn ngữ" data-lang-group>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="vi" aria-pressed="true">VI</button>
+      </div>
+      <div class="mobile-menu__actions">
+        <a class="btn btn--outline" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg>
+          <span data-i18n="nav.downloadCv">Tải CV</span>
+        </a>
+        <a class="btn btn--accent" href="#contact" data-i18n="nav.contact">Liên hệ</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <noscript><p class="notice">Trang cần JavaScript để hiển thị đầy đủ dữ liệu từ cv_data.json.</p></noscript>
       <div id="loadStatus" class="status-slot" role="status" aria-live="polite"></div>
 
-      <section class="intro" id="top" aria-labelledby="heroName">
-        <div class="intro__text">
-          <h1 class="display intro__name" id="heroName">Võ Nguyên Hào</h1>
-          <p class="intro__slogan" id="heroSlogan"></p>
-          <p class="intro__role" id="heroRole"></p>
-          <p class="intro__facts" id="heroFacts"></p>
-          <p class="intro__summary" id="heroSummary"></p>
-          <div class="intro__bar">
-            <div class="intro__actions">
-              <a class="btn btn--primary" id="ctaContact" href="#contact">Liên hệ trao đổi</a>
-              <a class="btn" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg> Tải CV (PDF)</a>
+      <section class="hero" id="top" aria-labelledby="heroName">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <p class="eyebrow" id="heroEyebrow">ENTERPRISE PRE-SALES &amp; SOLUTION CONSULTING</p>
+            <h1 class="hero__name" id="heroName">Võ Nguyên Hào</h1>
+            <p class="hero__facts" id="heroFacts">Arito Solutions · Tân Bình, TP.HCM</p>
+            <p class="hero__positioning" id="heroPositioning">Chuyên viên Enterprise Pre-Sales &amp; Solution Consulting, đã tham gia 200+ cơ hội kinh doanh và đóng góp cùng team Ban Giám đốc Arito vào 100+ proposal/RFP/RFQ từ 02/2025 đến nay.</p>
+            <ul class="hero__bullets" id="heroBullets">
+              <li>Khảo sát nhu cầu và phân tích fit-gap nghiệp vụ doanh nghiệp.</li>
+              <li>Xây dựng workflow, BRD, solution proposal và effort breakdown cho báo giá.</li>
+              <li>Bàn giao nghiệp vụ từ Pre-Sales sang triển khai; phối hợp BA, Consultant và Implementation cho ERP, e-Procurement, WMS và hệ thống tích hợp.</li>
+            </ul>
+            <div class="hero__bar">
+              <div class="hero__actions">
+                <a class="btn btn--accent" id="ctaContact" href="#contact">Liên hệ trao đổi</a>
+                <a class="btn btn--outline" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf>
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg>
+                  <span id="heroCvLabel">Tải CV (PDF)</span>
+                </a>
+              </div>
+              <div class="hero__proof" id="heroProof"></div>
             </div>
-            <div class="intro__proof" id="heroProof"></div>
+          </div>
+
+          <div class="hero__media">
+            <div class="portrait-frame" id="heroPortrait">
+              <img class="portrait-img" src="assets/img/avatar.jpg" alt="Ảnh chân dung Võ Nguyên Hào" width="420" height="420" decoding="async">
+            </div>
           </div>
         </div>
-        <dl class="readout" id="readout" aria-label="Số liệu chính"></dl>
-      </section>
 
-      <section class="works" id="projects" aria-labelledby="projectsTitle">
-        <div class="works__head">
-          <h2 class="display section__title" id="projectsTitle">Dự án tiêu biểu</h2>
+        <dl class="metrics" id="readout" aria-label="Số liệu chính"></dl>
+      </section>
+    </div>
+
+    <section class="section section--what" id="what-i-do" aria-labelledby="whatTitle">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow" id="whatEyebrow">WHAT I DO</p>
+          <svg class="sec-head__slash" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" focusable="false">
+            <line x1="2" y1="2" x2="10" y2="14" />
+            <line x1="11" y1="2" x2="19" y2="14" />
+          </svg>
+          <h2 class="sec-head__title" id="whatTitle">Khả năng</h2>
+          <span class="sec-head__bar" aria-hidden="true"></span>
+        </header>
+        <div class="what-grid" id="whatGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--work" id="projects" aria-labelledby="projectsTitle">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow" id="workEyebrow">WORK</p>
+          <svg class="sec-head__slash" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" focusable="false">
+            <line x1="2" y1="2" x2="10" y2="14" />
+            <line x1="11" y1="2" x2="19" y2="14" />
+          </svg>
+          <h2 class="sec-head__title" id="projectsTitle">Dự án tiêu biểu</h2>
+          <span class="sec-head__bar" aria-hidden="true"></span>
+        </header>
+
+        <div class="works__toolbar reveal">
+          <div class="works__filters" id="projectFilters" role="group" aria-label="Lọc dự án theo lĩnh vực"></div>
           <p class="works__count" id="projectsCount" aria-live="polite"></p>
         </div>
-        <div class="projects-layout">
+
+        <div class="projects-layout reveal">
           <div class="projects-sidebar-wrap" id="projectSidebarWrap">
             <div class="projects-sidebar" id="projectStrip" role="tablist" aria-orientation="vertical" aria-label="Danh sách dự án"></div>
           </div>
@@ -102,44 +187,98 @@
             <div class="record__inner" id="projectRecordInner"></div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="capabilities" aria-labelledby="capabilitiesTitle">
-        <h2 class="display section__title" id="capabilitiesTitle">Năng lực</h2>
-        <ul class="ledger" id="capabilityList"></ul>
-      </section>
+    <section class="section" id="capabilities" aria-labelledby="capabilitiesTitle">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow" id="capabilitiesEyebrow">CAPABILITIES</p>
+          <svg class="sec-head__slash" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" focusable="false">
+            <line x1="2" y1="2" x2="10" y2="14" />
+            <line x1="11" y1="2" x2="19" y2="14" />
+          </svg>
+          <h2 class="sec-head__title" id="capabilitiesTitle">Năng lực</h2>
+          <span class="sec-head__bar" aria-hidden="true"></span>
+        </header>
+        <ul class="cap-grid" id="capabilityList"></ul>
+      </div>
+    </section>
 
-      <section class="section" id="experience" aria-labelledby="experienceTitle">
-        <h2 class="display section__title" id="experienceTitle">Kinh nghiệm</h2>
-        <ol class="log" id="experienceList"></ol>
-      </section>
+    <section class="section" id="experience" aria-labelledby="experienceTitle">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow" id="experienceEyebrow">EXPERIENCE</p>
+          <svg class="sec-head__slash" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" focusable="false">
+            <line x1="2" y1="2" x2="10" y2="14" />
+            <line x1="11" y1="2" x2="19" y2="14" />
+          </svg>
+          <h2 class="sec-head__title" id="experienceTitle">Kinh nghiệm</h2>
+          <span class="sec-head__bar" aria-hidden="true"></span>
+        </header>
+        <ol class="timeline" id="experienceList"></ol>
+      </div>
+    </section>
 
-      <section class="section" id="credentials" aria-labelledby="credentialsTitle">
-        <h2 class="display section__title" id="credentialsTitle">Chứng chỉ &amp; học vấn</h2>
+    <section class="section" id="credentials" aria-labelledby="credentialsTitle">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow" id="credentialsEyebrow">CREDENTIALS</p>
+          <svg class="sec-head__slash" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" focusable="false">
+            <line x1="2" y1="2" x2="10" y2="14" />
+            <line x1="11" y1="2" x2="19" y2="14" />
+          </svg>
+          <h2 class="sec-head__title" id="credentialsTitle">Chứng chỉ &amp; học vấn</h2>
+          <span class="sec-head__bar" aria-hidden="true"></span>
+        </header>
         <div class="creds" id="credentialList"></div>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <section class="section section--contact" id="contact" aria-labelledby="contactTitle">
-        <h2 class="display section__title" id="contactTitle">Liên hệ</h2>
-        <p class="section__lead">Sẵn sàng trao đổi về vị trí Pre-Sales, tư vấn giải pháp ERP và các dự án chuyển đổi số.</p>
-        <dl class="contacts" id="contactList"></dl>
-        <p class="visually-hidden" id="copyStatus" role="status" aria-live="polite"></p>
-        <div class="contact__actions">
-          <a class="btn btn--primary" id="ctaEmail" href="#contact">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg> Gửi email
-          </a>
-          <a class="btn" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg> Tải CV (PDF)</a>
-          <a class="btn" href="cv.html">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file-text"/></svg> Xem CV bản web
-          </a>
+  <footer class="site-footer" id="contact" aria-labelledby="footerTalkTitle">
+    <div class="footer-scene" id="footerScene" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-talk reveal">
+          <h2 class="footer-heading" id="footerTalkTitle">Trao đổi cùng tôi</h2>
+          <p class="footer-talk__desc" id="footerTalkDesc">Sẵn sàng trao đổi về vị trí Pre-Sales, tư vấn giải pháp ERP và các dự án chuyển đổi số.</p>
+          <div class="footer-talk__actions">
+            <a class="btn btn--accent" id="ctaEmail" href="mailto:vonguyenhao08@gmail.com">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#mail"/></svg>
+              <span id="ctaEmailLabel">Gửi email</span>
+            </a>
+            <button type="button" class="btn btn--ghost-light" id="btnCopyEmail">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#copy"/></svg>
+              <span id="btnCopyEmailLabel">Sao chép email</span>
+            </button>
+            <a class="btn btn--ghost-light" href="assets/cv/vo-nguyen-hao-cv.pdf" download data-cv-pdf>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"/></svg>
+              <span id="footerCvLabel">Tải CV (PDF)</span>
+            </a>
+          </div>
         </div>
-      </section>
 
-      <footer class="foot">
+        <div class="footer-info-col reveal">
+          <h2 class="footer-heading" id="footerInfoTitle">Info</h2>
+          <dl class="footer-info" id="contactList"></dl>
+          <div class="footer-socials" id="footerSocials" aria-label="Liên kết mạng xã hội"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
         <p>© <span id="footerYear">2026</span> <span id="footerName">Võ Nguyên Hào</span></p>
-        <p><a href="cv.html">Xem CV bản web</a></p>
-      </footer>
-    </main>
-  </div>
+        <div class="footer-bottom__links">
+          <a href="cv.html" id="footerWebCvLink">Xem CV bản web</a>
+          <button type="button" class="footer-top-btn" id="backToTop">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow-up"/></svg>
+            <span id="backToTopLabel">Lên đầu trang</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-slot" id="toastSlot" role="status" aria-live="polite"></div>
 </body>
 </html>
